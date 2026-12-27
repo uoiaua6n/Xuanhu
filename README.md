@@ -18,7 +18,7 @@
 
 ## 使用方法
 
-1. 在 [Releases](https://github.com/uoiaua6n/Xuanhu/releases) 下载最新版 `index.html`
+1. 在 [Releases](https://github.com/uoiaua6n/Xuanhu/releases) 下载最新版 `Xuanhu.html`
 2. 用浏览器打开（建议添加到主屏幕，像 App 一样使用）
 3. 在「资料」页导入题库或讲义 JSON，开始刷题
 
