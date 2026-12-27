@@ -463,6 +463,12 @@ dialog::backdrop { background: rgba(8, 20, 32, .45); backdrop-filter: blur(2px);
   box-shadow: var(--shadow); opacity: 0; transform: translateY(6px); transition: .2s ease;
 }
 html[data-theme="dark"] .toast { background: #dfe9f4; color: #10202e; }
+.toast-undo { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+.toast-undo button { color: inherit; font: inherit; font-weight: 700; text-decoration: underline; background: none; border: 0; padding: 2px 4px; }
+.sa-tip { display: inline-block; font-size: .64rem; line-height: 1.4; text-decoration: none; font-style: normal; font-weight: 500; color: var(--warn); border: 1px solid currentColor; border-radius: 5px; padding: 0 4px; margin-left: 4px; white-space: nowrap; vertical-align: middle; }
+.about-body p { font-size: .85rem; line-height: 1.75; margin: 0 0 8px; }
+.about-body a { word-break: break-all; color: var(--primary); }
+.cr-btns { display: inline-flex; gap: 6px; }
 .toast.show { opacity: 1; transform: none; }
 .banner {
   display: flex; gap: 9px; align-items: flex-start;
@@ -2962,6 +2968,35 @@ mark.xh-hit { background:rgba(255,196,0,.45); color:inherit; border-radius:2px; 
 .lib-seg { margin-bottom: 14px; }
 .lib-seg button { min-height: 38px; font-size: .88rem; }
 .lec-filter { margin-bottom: 4px; }
+.lec-chap { border-bottom: 1px solid var(--border); }
+.lec-chap:last-child { border-bottom: 0; }
+.lec-chap > .chapter-row { width: 100%; border-bottom: 0; }
+.lec-sub { display: none; border-top: 1px solid var(--border); background: var(--bg-soft); }
+.lec-chap.open > .lec-sub { display: block; }
+.lec-sub .row.lec-item { padding-left: 58px; }
+.lec-art { border-bottom: 1px solid var(--border); }
+.lec-art:last-child { border-bottom: 0; }
+.lec-art-row { display: flex; align-items: stretch; }
+.lec-art-row .row.lec-item { flex: 1; min-width: 0; border: 0; }
+.lec-more { flex: none; width: 52px; background: none; border: 0; border-left: 1px solid var(--border); color: var(--text-3); cursor: pointer; }
+.lec-secs { display: none; padding: 2px 0 8px; }
+.lec-art.open > .lec-secs { display: block; }
+.lec-sec { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 9px 14px 9px 74px; font-size: .86rem; line-height: 1.5; color: var(--text-2); cursor: pointer; }
+.lec-more .ic, .lec-more svg, .part-arrow svg { transition: transform .15s; }
+.lec-art.open .lec-more svg, .part.open > .part-head .part-arrow svg { transform: rotate(90deg); }
+.ch-item .chapter-row .thumb, .chd-row i { white-space: nowrap; }
+.part { border-bottom: 1px solid var(--border); }
+.part:last-child { border-bottom: 0; }
+.part-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 10px 14px; background: none; border: 0; text-align: left; color: var(--text); cursor: pointer; }
+.part-head b { flex: 1; min-width: 0; font-size: .94rem; color: var(--primary-ink); }
+.part-head > span:last-child { flex: none; font-size: .72rem; color: var(--text-3); }
+.part-arrow { flex: none; display: inline-flex; color: var(--text-3); }
+.part-body { display: none; border-top: 1px solid var(--border); }
+.part.open > .part-body { display: block; }
+.chd-list .part-head { padding: 8px 6px; min-height: 44px; }
+.chd-list .part-head b { font-size: 13px; }
+html[data-ch-mini] .chside .part-head { display: none; }
+html[data-ch-mini] .chside .part-body { display: block; border-top: 0; }
 .lec-tag { display: inline-block; font-style: normal; font-size: .68rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
 .lec-tag.done { background: var(--primary-soft); color: var(--primary-ink); }
 .lec-tag.review { background: var(--gold-soft); color: var(--text); }
@@ -3026,7 +3061,7 @@ window.XH_PACK = (document.getElementById('xh-pack') || {}).textContent || '';
 
 /* 多题库版：BANK 由启动流程按需装载，页面本身不内置题库 */
 let BANK = null;
-const APP = { schema: 4, name: '悬壶', version: '3.8.0', format: 'xuanhu-bank' };
+const APP = { schema: 4, name: '悬壶', version: '3.8.1', format: 'xuanhu-bank' };
 
 /* 品牌艺术字：字形取自开源毛笔字体 Ma Shan Zheng（SIL OFL 1.1），已转为矢量路径，离线可用 */
 const BRAND_WORD = 'M273 -130Q286 -139 295 -122Q303 -110 303 -104Q303 -97 308 -87Q317 -75 312 -44Q307 -13 294 7Q275 38 269 44Q263 51 258 51Q246 51 236 31Q226 11 226 -15Q226 -25 234 -50Q241 -75 250 -93Q265 -125 273 -130ZM609 -137Q611 -141 616 -141Q624 -141 641 -134Q658 -126 663 -121Q671 -111 689 -98Q707 -85 714 -84Q724 -81 746 -60Q769 -39 775 -26Q780 -15 784 16Q788 46 785 56Q782 66 772 71Q761 76 745 84Q720 101 638 105Q595 108 562 100Q437 66 393 -27Q376 -59 377 -74Q377 -94 383 -94Q389 -95 407 -78Q426 -57 441 -46Q456 -35 463 -29Q481 -12 546 3Q570 9 583 10Q596 10 628 6Q658 2 668 0Q678 -2 681 -7Q685 -13 684 -17Q682 -21 672 -33Q659 -51 646 -74Q634 -97 630 -99Q625 -102 616 -118Q606 -134 609 -137ZM453 -192Q472 -204 522 -184Q555 -172 555 -168Q555 -164 566 -167Q578 -169 578 -161Q578 -154 569 -130Q557 -102 540 -88Q522 -74 508 -82Q499 -86 484 -102Q468 -118 458 -130Q447 -147 447 -168Q447 -189 453 -192ZM703 -214Q705 -221 708 -222Q712 -223 727 -222Q762 -218 819 -191Q838 -182 842 -173Q847 -164 844 -143Q841 -129 824 -115Q807 -101 800 -101Q786 -101 750 -137Q733 -155 715 -167Q700 -177 698 -186Q695 -196 703 -214ZM424 -808Q465 -817 548 -809Q575 -805 598 -794Q620 -783 626 -770Q633 -754 615 -631Q613 -611 613 -543V-475L634 -474Q665 -472 727 -478Q789 -483 796 -487Q805 -493 826 -496Q847 -499 850 -494Q853 -490 870 -478Q890 -464 897 -454Q904 -445 903 -432Q903 -416 898 -406Q892 -395 884 -396Q860 -399 740 -402Q619 -406 609 -404Q583 -397 615 -377Q618 -375 623 -372Q647 -359 649 -354Q651 -349 656 -349Q660 -349 680 -331Q693 -318 696 -313Q698 -308 698 -292Q698 -265 686 -248Q674 -232 657 -235Q644 -238 636 -244Q628 -250 609 -274Q586 -301 582 -301Q570 -301 505 -240Q483 -220 458 -208Q434 -196 389 -184Q337 -173 329 -176Q310 -184 305 -245L302 -271L321 -291Q341 -311 348 -322L372 -350Q394 -377 377 -376Q367 -376 333 -367Q259 -345 228 -331Q196 -317 185 -301Q175 -286 163 -281Q151 -276 141 -283Q131 -288 118 -291Q109 -292 106 -296Q102 -299 100 -311Q96 -324 98 -330Q100 -336 112 -350Q124 -365 157 -376Q190 -388 273 -407Q336 -422 343 -426Q350 -430 350 -446Q350 -463 352 -577Q353 -718 367 -721Q373 -722 388 -699Q395 -690 388 -675Q382 -660 384 -658Q385 -656 404 -665Q423 -674 450 -682Q477 -689 488 -689Q498 -689 506 -678Q515 -667 515 -653Q515 -637 506 -631Q497 -625 470 -624Q440 -623 426 -616Q412 -608 398 -606Q388 -604 386 -601Q384 -598 383 -584Q382 -565 384 -565Q386 -565 422 -575Q493 -596 509 -580Q516 -573 518 -554Q519 -534 512 -529Q506 -524 481 -525Q456 -525 423 -518L389 -511L391 -476Q394 -440 395 -439Q398 -436 456 -448Q515 -461 519 -464Q524 -470 530 -608Q535 -746 530 -751Q526 -755 487 -756Q461 -757 450 -756Q439 -755 423 -748Q398 -737 390 -740Q384 -742 378 -756Q373 -771 375 -781Q376 -787 391 -795Q406 -803 424 -808ZM549 -388Q549 -395 546 -397Q544 -399 536 -399Q524 -400 514 -397Q505 -394 490 -393Q479 -393 474 -388Q469 -384 455 -365Q422 -314 400 -291Q389 -281 391 -278Q396 -274 458 -290Q521 -307 541 -316Q551 -322 554 -325Q557 -328 556 -334Q553 -343 550 -348Q547 -351 546 -358Q544 -365 544 -371Q545 -377 547 -377Q551 -377 549 -388ZM1563 -348Q1566 -352 1574 -352Q1582 -352 1596 -342Q1610 -331 1610 -326Q1610 -321 1620 -301Q1627 -287 1628 -280Q1629 -273 1625 -246Q1621 -210 1615 -188Q1612 -176 1611 -170Q1610 -165 1610 -161Q1610 -157 1611 -156Q1612 -156 1614 -156Q1620 -156 1641 -187Q1662 -218 1675 -233Q1684 -244 1688 -245Q1692 -246 1702 -243Q1742 -228 1743 -214Q1746 -173 1714 -156Q1700 -149 1674 -122Q1648 -95 1625 -80Q1611 -69 1606 -63Q1601 -57 1598 -44Q1593 -25 1595 -20Q1597 -17 1638 -14Q1678 -11 1719 -11Q1758 -10 1760 -6Q1763 -1 1775 2Q1790 6 1794 12Q1798 17 1798 37Q1798 53 1796 59Q1793 65 1785 73Q1777 81 1772 82Q1768 84 1757 82Q1741 80 1730 74Q1720 69 1690 62Q1662 55 1583 54Q1504 53 1477 60Q1455 64 1424 70Q1403 75 1378 84Q1352 94 1342 102Q1336 107 1322 105Q1309 103 1306 96Q1304 90 1296 81Q1280 64 1291 41Q1297 30 1310 26Q1323 21 1373 9L1411 0L1412 -37Q1413 -72 1411 -72Q1409 -72 1401 -64Q1396 -57 1392 -56Q1388 -56 1372 -61Q1356 -67 1351 -71Q1346 -75 1338 -93Q1329 -109 1328 -116Q1327 -123 1330 -135Q1333 -153 1340 -160Q1346 -167 1355 -164Q1408 -145 1410 -163Q1411 -169 1412 -206Q1412 -242 1416 -256Q1419 -270 1418 -283Q1418 -296 1422 -296Q1425 -296 1430 -307Q1436 -322 1462 -303Q1473 -296 1476 -288Q1478 -280 1474 -263Q1471 -246 1472 -128L1473 -11L1490 -12Q1507 -13 1515 -15Q1529 -18 1518 -22Q1514 -24 1505 -24Q1490 -24 1490 -28Q1490 -31 1512 -53L1534 -74L1540 -132Q1545 -190 1549 -244Q1557 -338 1563 -348ZM1356 -383Q1404 -399 1448 -406Q1491 -412 1498 -414Q1504 -416 1549 -416Q1630 -417 1721 -402Q1760 -395 1776 -396Q1791 -396 1800 -389Q1806 -382 1822 -373Q1839 -364 1843 -364Q1847 -364 1856 -353Q1866 -342 1863 -326Q1858 -292 1836 -281Q1815 -270 1792 -289Q1768 -308 1712 -281Q1650 -250 1678 -277Q1682 -283 1690 -288Q1734 -326 1732 -334Q1731 -343 1700 -350Q1670 -356 1592 -365Q1526 -371 1443 -358Q1360 -346 1323 -323Q1302 -311 1296 -296Q1289 -282 1287 -244Q1285 -207 1280 -202Q1275 -197 1270 -188Q1265 -180 1253 -174Q1246 -170 1244 -170Q1241 -170 1236 -177Q1231 -186 1223 -204Q1215 -221 1217 -246Q1219 -270 1229 -284Q1237 -296 1237 -298Q1237 -301 1256 -324Q1274 -348 1274 -351Q1274 -354 1280 -360Q1285 -367 1290 -371Q1296 -375 1297 -372Q1299 -367 1308 -368Q1317 -370 1356 -383ZM1502 -800Q1517 -820 1517 -808Q1517 -805 1523 -804Q1529 -803 1536 -804Q1542 -805 1545 -809Q1549 -813 1550 -808Q1550 -802 1549 -799Q1549 -797 1550 -797Q1552 -797 1554 -798Q1559 -801 1567 -797Q1575 -793 1577 -785Q1582 -776 1590 -776Q1599 -776 1606 -772Q1607 -769 1600 -768Q1593 -768 1591 -765Q1589 -762 1589 -751Q1589 -735 1596 -726Q1602 -717 1596 -702Q1586 -679 1591 -674Q1596 -669 1630 -665Q1670 -661 1678 -652Q1683 -646 1683 -640Q1683 -633 1677 -615Q1669 -596 1633 -612Q1622 -616 1609 -618Q1596 -621 1586 -620Q1577 -618 1577 -613Q1577 -607 1572 -594Q1566 -582 1562 -562L1558 -544H1573Q1587 -544 1604 -538Q1617 -532 1620 -529Q1622 -526 1622 -513Q1622 -501 1616 -485Q1610 -469 1606 -467Q1603 -467 1558 -466Q1487 -464 1465 -446Q1458 -438 1440 -443Q1423 -448 1412 -461Q1404 -472 1402 -478Q1401 -483 1406 -493Q1412 -506 1458 -525Q1469 -530 1473 -539Q1477 -548 1480 -585L1482 -613L1467 -610Q1451 -607 1433 -597Q1399 -581 1383 -597Q1352 -627 1431 -647Q1433 -648 1434 -648Q1472 -656 1479 -659Q1491 -662 1480 -732Q1477 -755 1474 -761Q1472 -767 1465 -768L1460 -771Q1461 -771 1468 -773Q1474 -774 1477 -776Q1480 -778 1479 -780Q1477 -784 1484 -786Q1491 -788 1502 -800Z';
@@ -3146,13 +3181,41 @@ let bankMap = new Map();
 let byChapter = new Map();
 let allTopics = [];
 function rebuildBankIndex() {
-  Q = BANK ? (BANK.questions || []) : [];
-  byId = new Map(Q.map(q => [q.i, q]));
+  byId = new Map(allQ().map(q => [q.i, q]));
   chapterMap = new Map(((BANK && BANK.chapters) || []).map(c => [c.id, c]));
   bankMap = new Map(((BANK && BANK.banks) || []).map(b => [b.id, b]));
+  refreshScope();
+  allTopics = [...new Set(allQ().flatMap(q => q.t || []))].sort((a, b) => a.localeCompare(b, 'zh'));
+}
+/* ---------- 学习范围：移出的题不删除，只是不再出现在练习 / 背题 / 抽题 / 考试 / 统计里 ---------- */
+function allQ() { return (BANK && BANK.questions) || []; }
+function isOut(id) { const r = typeof state !== 'undefined' && state && state.records && state.records[id]; return !!(r && r.ex); }
+function outList() { return allQ().filter(q => isOut(q.i)); }
+function refreshScope() {
+  Q = allQ().filter(q => !isOut(q.i));
   byChapter = new Map();
   for (const q of Q) { if (!byChapter.has(q.c)) byChapter.set(q.c, []); byChapter.get(q.c).push(q); }
-  allTopics = [...new Set(Q.flatMap(q => q.t || []))].sort((a, b) => a.localeCompare(b, 'zh'));
+  pruneSession(typeof state !== 'undefined' && state ? state.session : null);
+}
+function pruneSession(s) {
+  if (!s || !s.ids || !s.ids.some(isOut)) return;
+  let idx = s.idx || 0;
+  s.ids.forEach((id, i) => {
+    if (!isOut(id)) return;
+    if (i < (s.idx || 0)) idx--;
+    if (s.done) delete s.done[id];
+    if (s.answers) delete s.answers[id];
+  });
+  s.ids = s.ids.filter(id => !isOut(id));
+  s.idx = Math.max(0, Math.min(idx, s.ids.length - 1));
+}
+/* 章节进度：客观题做完就算完成，简答另外提示 */
+function chProg(list, records) {
+  records = records || state.records;
+  const obj = list.filter(q => (q.o && q.o.length) || isChoice(q));
+  const core = obj.length ? obj : list;
+  const done = core.filter(q => hasWork(records[q.i])).length;
+  return { done, total: core.length, complete: core.length > 0 && done === core.length, sa: list.length - obj.length };
 }
 function setBank(bank) {
   if (!bank) { BANK = null; return; }
@@ -3216,6 +3279,49 @@ function chapterNum(cid) {
 function chapterTitle(cid) {
   return (chapterLabel(cid) + ' ' + chapterName(cid)).trim();
 }
+
+/* ---------- 目录分级：章节名形如“第二篇 呼吸系统疾病·第三章 …”时按篇折叠 ---------- */
+function partOf(cid) {
+  const name = chapterName(cid);
+  const m = /^\s*(第[一二三四五六七八九十百零〇\d]+篇[^·]*?)\s*·\s*(.+)$/.exec(name);
+  return m ? { part: m[1], name: m[2] } : { part: '', name };
+}
+const partNum = cid => partOf(cid).part ? String(chapterNum(cid)).split('-').pop() : chapterNum(cid);
+const partState = new Map();   // 用户手动展开 / 收起过的篇
+function lastChapterId() {
+  let cid = '', at = 0;
+  for (const [k, v] of Object.entries((state && state.chapterLast) || {}))
+    if (chapterMap.has(k) && v && (v.at || 0) >= at) { cid = k; at = v.at || 0; }
+  return cid;
+}
+/* rows: [{cid, html}]，按原顺序把同一篇的章收在一起 */
+function partTree(rows, cur) {
+  const out = [], map = new Map();
+  for (const r of rows) {
+    const p = partOf(r.cid).part;
+    if (!p) { out.push({ rows: [r] }); continue; }
+    let g = map.get(p);
+    if (!g) { g = { part: p, rows: [] }; map.set(p, g); out.push(g); }
+    g.rows.push(r);
+  }
+  return out.map(g => {
+    if (!g.part) return g.rows[0].html;
+    const key = (currentBankId || '') + '\n' + g.part;
+    const open = partState.has(key) ? partState.get(key) : (map.size === 1 || g.rows.some(r => r.cid === cur));
+    let total = 0, done = 0;
+    g.rows.forEach(r => (byChapter.get(r.cid) || []).forEach(q => { total++; if (hasWork(state.records[q.i])) done++; }));
+    return '<div class="part' + (open ? ' open' : '') + '"><button type="button" class="part-head" data-action="part-toggle" data-key="' + esc(key) + '" aria-expanded="' + open + '">' +
+      '<span class="part-arrow">' + icon('arrow', 14) + '</span><b>' + esc(g.part) + '</b><span>' + g.rows.length + ' 章 · ' + done + '/' + total + '</span></button>' +
+      '<div class="part-body">' + g.rows.map(r => r.html).join('') + '</div></div>';
+  }).join('');
+}
+document.addEventListener('click', function (e) {
+  const el = e.target.closest('[data-action="part-toggle"]');
+  if (!el) return;
+  const open = el.parentNode.classList.toggle('open');
+  el.setAttribute('aria-expanded', open);
+  partState.set(el.dataset.key, open);
+});
 
 /* ---------- 状态 ---------- */
 const DEFAULT_SETTINGS = { chNav: true, practiceStyle: 'single', tipPracticeSeen: false, theme: 'light', fontSize: 16, lineHeight: 1.75, optionGap: 10, density: 'comfort', autoExplain: true, autoNext: false, showSheet: true, guideSeen: false, practiceMode: 'normal', shortcutPos: 'dock', flowDialog: false, finPopup: true, expMode: 'auto', multiWarn: true, showModeRow: false, showTools: true, showTags: false, backupSnoozeUntil: 0 };
@@ -3485,6 +3591,7 @@ async function openBank(id, opts) {
     chapterLast: prog.chapterLast || {},
     meta: Object.assign({ createdAt: Date.now(), lastBackup: 0 }, prog.meta || {}),
   };
+  refreshScope();
   if (progVer < APP.schema) migrateToV4();
   await Store.touchBank(id);
   await Store.setKV('current', id);
@@ -3588,8 +3695,6 @@ function applyResult(q, res, mode) {
       }
     }
     r.lastOk = !!res.ok;
-    // 标记不确定但答对：仍安排复习
-    if (r.unc && res.ok) r.due = Math.min(r.due || Infinity, now + DAY);
     bumpDay({ q: 1, ok: res.ok ? 1 : 0, rev: mode === 'review' ? 1 : 0 });
   }
   if (wasNew && mode !== 'exam') state.meta.firstDone = state.meta.firstDone || now;
@@ -3603,7 +3708,7 @@ function nextDue(stage, now) {
 function saveState() { Store.schedule(); }
 
 function toggleFav(q) { const r = rec(q.i); r.fav = !r.fav; r.favAt = Date.now(); Store.schedule(); return !!r.fav; }
-function toggleUnc(q) { const r = rec(q.i); r.unc = !r.unc; r.uncAt = Date.now(); if (r.unc) { r.uncN = (r.uncN || 0) + 1; if (r.due && r.due > Date.now() + DAY) r.due = Date.now(); } Store.schedule(); return !!r.unc; }
+function toggleOut(q) { const r = rec(q.i); r.ex = !r.ex; r.exAt = Date.now(); Store.schedule(); refreshScope(); return !!r.ex; }
 function setNote(q, text) { const r = rec(q.i); r.note = text; r.noteAt = Date.now(); Store.schedule(); }
 function addIssue(q, type, text) { const r = rec(q.i); r.issues.push({ t: Date.now(), type, text }); Store.schedule(); }
 function markMastered(q, v) { const r = rec(q.i); r.mastered = !!v; Store.schedule(); }
@@ -3617,7 +3722,7 @@ function firstResult(r) {
   return h ? !!h.ok : null;
 }
 function globalStats() {
-  let seen = 0, ok = 0, self = 0, practiced = 0, wrongQ = 0, uncQ = 0, favQ = 0, notes = 0, firstN = 0, firstOkN = 0;
+  let seen = 0, ok = 0, self = 0, practiced = 0, wrongQ = 0, favQ = 0, notes = 0, firstN = 0, firstOkN = 0;
   for (const q of Q) {
     const r = state.records[q.i];
     if (!r) continue;
@@ -3625,11 +3730,10 @@ function globalStats() {
     if (r.seen > 0) { const f = firstResult(r); if (f !== null) { firstN++; if (f) firstOkN++; } }
     if (hasWork(r)) practiced++;
     if (r.wrong > 0 && !r.wrongCleared) wrongQ++;
-    if (r.unc) uncQ++;
     if (r.fav) favQ++;
     if (r.note) notes++;
   }
-  return { total: Q.length, seen, ok, self, practiced, wrongQ, uncQ, favQ, notes, accuracy: seen ? Math.round(ok / seen * 100) : 0, firstN, firstAccuracy: firstN ? Math.round(firstOkN / firstN * 100) : 0, coverage: Q.length ? Math.round(practiced / Q.length * 100) : 0 };
+  return { total: Q.length, seen, ok, self, practiced, wrongQ, outQ: outList().length, favQ, notes, accuracy: seen ? Math.round(ok / seen * 100) : 0, firstN, firstAccuracy: firstN ? Math.round(firstOkN / firstN * 100) : 0, coverage: Q.length ? Math.round(practiced / Q.length * 100) : 0 };
 }
 function todayStats() { return state.days[todayKey()] || { q: 0, ok: 0, self: 0, rev: 0, ms: 0, ex: 0 }; }
 function streakDays() {
@@ -3657,33 +3761,32 @@ function reviewBuckets() {
     if (r.due && r.due < startOfDay(now)) overdue++;
     else if (r.due && r.due < end) due++;
     else if (r.due && r.due < end + 3 * DAY) soon++;
-    if (r.stage >= 4 && !r.unc) stable++;
+    if (r.stage >= 4) stable++;
   }
   return { due, overdue, soon, stable, total: overdue + due };
 }
 function chapterStats(cid) {
   const list = byChapter.get(cid) || [];
-  let practiced = 0, ok = 0, seen = 0, wrong = 0, unc = 0, last = 0, self = 0, due = 0;
+  let practiced = 0, ok = 0, seen = 0, wrong = 0, last = 0, self = 0, due = 0;
   for (const q of list) {
     const r = state.records[q.i]; if (!r) continue;
     if (hasWork(r)) practiced++;
     seen += r.seen; ok += r.ok; self += r.selfOk + r.selfBad;
-    wrong += r.wrong; unc += r.unc ? 1 : 0;
+    wrong += r.wrong;
     if (r.last > last) last = r.last;
     if (r.due && r.due <= Date.now()) due++;
   }
   const coverage = list.length ? practiced / list.length : 0;
   const accuracy = seen ? (ok / seen) * Math.min(1, seen / 10) : 0;
-  const uncRatio = practiced ? unc / practiced : 0;
-  // 综合掌握度：覆盖 35% + 正确率 40% + 不确定惩罚 15% + 错题惩罚 10%
-  let score = coverage * 35 + accuracy * 40 + (1 - uncRatio) * 15 + (1 - Math.min(1, wrong / Math.max(1, list.length))) * 10;
+  // 综合掌握度：覆盖 35% + 正确率 40% + 基础分 15% + 错题惩罚 10%
+  let score = coverage * 35 + accuracy * 40 + 15 + (1 - Math.min(1, wrong / Math.max(1, list.length))) * 10;
   if (practiced === 0) score = 0;
   score = Math.round(clamp(score, 0, 100));
   let level = 0;
   if (practiced > 0) level = 1;
   if (practiced > 0 && coverage >= 0.5 && score >= 55) level = 2;
   if (coverage >= 0.8 && score >= 80) level = 3;
-  return { cid, name: chapterName(cid), total: list.length, practiced, unpracticed: list.length - practiced, coverage: Math.round(coverage * 100), accuracy: seen ? Math.round(accuracy * 100) : 0, wrong, unc, due, last, score, level };
+  return { cid, name: chapterName(cid), total: list.length, practiced, unpracticed: list.length - practiced, coverage: Math.round(coverage * 100), accuracy: seen ? Math.round(accuracy * 100) : 0, wrong, due, last, score, level };
 }
 function allChapterStats() {
   if (!BANK || !Array.isArray(BANK.chapters)) return []; return BANK.chapters.map(c => chapterStats(c.id)); }
@@ -3698,7 +3801,6 @@ function wrongRate(q) {
    则视为已移出错题本，历史错误次数（r.wrong）仍完整保留。 */
 function allWrong() { return Q.filter(q => { const r = state.records[q.i]; return r && r.wrong > 0 && !r.wrongCleared; }); }
 function isWrongNow(r) { return !!r && (r.wrong || 0) > 0 && !r.wrongCleared; }
-function allUnc() { return Q.filter(q => { const r = state.records[q.i]; return r && r.unc; }); }
 function allFav() { return Q.filter(q => { const r = state.records[q.i]; return r && r.fav; }); }
 
 /* ---------- 知识点 ---------- */
@@ -3707,11 +3809,11 @@ function topicStats() {
   for (const q of Q) {
     for (const t of q.t) {
       let s = map.get(t);
-      if (!s) { s = { topic: t, total: 0, practiced: 0, seen: 0, ok: 0, wrong: 0, unc: 0, last: 0 }; map.set(t, s); }
+      if (!s) { s = { topic: t, total: 0, practiced: 0, seen: 0, ok: 0, wrong: 0, last: 0 }; map.set(t, s); }
       s.total++;
       const r = state.records[q.i]; if (!r) continue;
       if (hasWork(r)) s.practiced++;
-      s.seen += r.seen; s.ok += r.ok; s.wrong += r.wrong; s.unc += r.unc ? 1 : 0;
+      s.seen += r.seen; s.ok += r.ok; s.wrong += r.wrong;
       if (r.last > s.last) s.last = r.last;
     }
   }
@@ -3719,8 +3821,8 @@ function topicStats() {
   return arr;
 }
 function weakTopics() {
-  return topicStats().filter(s => s.practiced > 0 && (s.wrong > 0 || s.unc > 0 || s.accuracy < 70))
-    .map(s => ({ ...s, score: s.wrong * 3 + s.unc * 2 + (100 - s.accuracy) * 0.6 + (Date.now() - (s.last || 0) > 14 * DAY ? 8 : 0) }))
+  return topicStats().filter(s => s.practiced > 0 && (s.wrong > 0 || s.accuracy < 70))
+    .map(s => ({ ...s, score: s.wrong * 3 + (100 - s.accuracy) * 0.6 + (Date.now() - (s.last || 0) > 14 * DAY ? 8 : 0) }))
     .sort((a, b) => b.score - a.score);
 }
 
@@ -3735,7 +3837,11 @@ function parseHash() {
 function go(path, replace) {
   const h = '#/' + path;
   if (location.hash === h) { render(); window.scrollTo(0, 0); return; }
-  if (replace) location.replace(h); else location.hash = h;
+  if (replace) {
+    __carryBack = !!(history.state && history.state.xhBack);
+    __suppressTrail = true;
+    location.replace(h);
+  } else location.hash = h;
 }
 function rerender() { render(); }
 
@@ -3916,7 +4022,7 @@ function renderPractice() {
 
   html += '<div class="quiz-actions">' +
     '<button class="icon-btn" data-action="toggle-fav" data-id="' + cur.i + '" aria-label="收藏" style="' + (r.fav ? 'color:var(--warn)' : '') + '">' + icon('star', 20) + '</button>' +
-    '<button class="icon-btn" data-action="toggle-unc" data-id="' + cur.i + '" aria-label="不确定" style="' + (r.unc ? 'color:var(--warn)' : '') + '">' + icon('flag', 20) + '</button>' +
+    '<button class="icon-btn" data-action="toggle-out" data-id="' + cur.i + '" aria-label="移出范围">' + icon('x', 20) + '</button>' +
     '<button class="icon-btn" data-action="note-dialog" data-id="' + cur.i + '" aria-label="笔记" style="' + (r.note ? 'color:var(--blue)' : '') + '">' + icon('edit', 20) + '</button>' +
     '<button class="icon-btn" data-action="issue-dialog" data-id="' + cur.i + '" aria-label="纠错">' + icon('alert', 20) + '</button>' +
     '<span class="grow"></span>' +
@@ -4007,7 +4113,7 @@ function gradeCurrent() {
   applyResult(q, ok ? 'ok' : 'bad', s.mode === 'review' ? 'review' : 'practice');
   saveState();
   render();
-  if (ok && state.settings.autoNext) setTimeout(() => { if (state.route.name === 'practice') nextQ(); }, 500);
+  if (ok && state.settings.autoNext) autoNextLater(s, q.i);
 }
 function revealAnswer() {
   const s = state.session, q = currentQ(); if (!q || !s) return;
@@ -4104,7 +4210,7 @@ function renderExam() {
     '<div class="grow"><div class="quiz-title">模拟考试</div><div class="quiz-sub">第 ' + (ex.idx + 1) + ' / ' + ex.ids.length + ' 题 · 已答 ' + answeredN + '</div></div>' +
     '<div class="timer" id="exam-timer">' + fmtLeft(ex) + '</div></div>' +
     '<div class="exam-tools"><button class="chip" data-action="exam-sheet">答题卡（' + answeredN + '/' + ex.ids.length + '）</button>' +
-    '<button class="chip ' + (ex.unc[q.i] ? 'warn' : '') + '" data-action="exam-unc">' + (ex.unc[q.i] ? '已标记不确定' : '标记不确定') + '</button>' +
+    '<button class="chip ' + (ex.unc[q.i] ? 'warn' : '') + '" data-action="exam-unc">' + (ex.unc[q.i] ? '已标记待查' : '标记待查') + '</button>' +
     '<button class="chip" data-action="exam-submit">交卷</button></div>';
   html += '<div class="q-card">' + questionCard(q, { sel, done: false, mode: 'exam' }) + '</div>';
   if (ex.sheetOpen) {
@@ -4114,7 +4220,7 @@ function renderExam() {
       const cls = i === ex.idx ? 'cur' : (a.length ? 'done' : '') + (ex.unc[id] ? ' unc' : '');
       html += '<button class="sq ' + cls + '" data-action="exam-goto" data-i="' + i + '">' + (i + 1) + '</button>';
     });
-    html += '</div><div class="tiny muted" style="margin-top:8px">蓝色=已答 · 虚线=当前 · 黄点=不确定</div></div></div>';
+    html += '</div><div class="tiny muted" style="margin-top:8px">蓝色=已答 · 虚线=当前 · 黄点=待查</div></div></div>';
   }
   html += '<div class="quiz-actions">' +
     '<button class="btn ghost sm" data-action="exam-prev"' + (ex.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
@@ -4501,7 +4607,7 @@ function viewHome() {
 
   html += '<div class="section"><div class="stat-grid four">' +
     statCard('待复习', rb.total, rb.overdue ? '含逾期 ' + rb.overdue + ' 题' : '今日到期', 'clock') +
-    statCard('错题', g.wrongQ, '不确定 ' + g.uncQ + ' 题', 'warn') +
+    statCard('错题', g.wrongQ, '已移出 ' + g.outQ + ' 题', 'warn') +
     statCard('收藏', g.favQ, '题库覆盖 ' + g.coverage + '%', 'star') +
     statCard('今日正确率', t.ok + t.self ? pct(t.ok, t.ok + (t.q - t.ok - t.self > 0 ? t.q - t.ok - t.self : 0)) + '%' : '—', '答对 ' + t.ok + ' 题', 'target') +
     '</div></div>';
@@ -4525,10 +4631,10 @@ function viewHome() {
     tile('target', '章节专项', '按章节逐章攻克', 'nav', 'ok', 'data-to="library"') +
     '</div></div>';
 
-  // 错题/不确定/收藏
+  // 错题/已移出/收藏
   html += '<div class="section"><div class="section-head"><h3>我的题集</h3></div><div class="action-grid three">' +
     miniTile('warn', '错题本', g.wrongQ, 'nav', 'data-to="wrong"') +
-    miniTile('blue', '不确定', g.uncQ, 'nav', 'data-to="uncertain"') +
+    miniTile('blue', '已移出', g.outQ, 'nav', 'data-to="uncertain"') +
     miniTile('ok', '收藏夹', g.favQ, 'nav', 'data-to="favorites"') +
     '</div></div>';
 
@@ -4633,7 +4739,7 @@ function viewChapter(cid, bank) {
     '<div><div class="tiny muted">正确率</div><b>' + (s.accuracy || '—') + '%</b></div>' +
     '<div><div class="tiny muted">掌握度</div><b>' + s.score + '</b></div>' +
     '</div><div style="margin-top:11px">' + progressBar(s.score, s.level >= 3 ? 'ok' : s.level === 2 ? '' : 'warn') + '</div>' +
-    '<div class="chapter-meta"><span>已练 <b>' + s.practiced + '</b></span><span>未练 <b>' + s.unpracticed + '</b></span><span>错题 <b>' + s.wrong + '</b></span><span>不确定 <b>' + s.unc + '</b></span><span>待复习 <b>' + s.due + '</b></span></div></div>';
+    '<div class="chapter-meta"><span>已练 <b>' + s.practiced + '</b></span><span>未练 <b>' + s.unpracticed + '</b></span><span>错题 <b>' + s.wrong + '</b></span><span>待复习 <b>' + s.due + '</b></span></div></div>';
 
   html += '<div class="section"><div class="btn-row">' +
     '<button class="btn primary" data-action="start-chapter" data-cid="' + cid + '" data-bank="' + (bank || '') + '">顺序练习本章</button>' +
@@ -4648,7 +4754,7 @@ function viewChapter(cid, bank) {
     const r = state.records[q.i];
     let flag = '';
     if (r && r.wrong > 0) flag += '<span class="chip bad">错 ' + r.wrong + '</span>';
-    if (r && r.unc) flag += '<span class="chip warn">不确定</span>';
+    if (r && r.ex) flag += '<span class="chip warn">已移出</span>';
     if (r && r.fav) flag += '<span class="chip">收藏</span>';
     html += '<button class="row" data-action="open-q" data-id="' + q.i + '">' +
       '<span class="thumb">' + q.n + '</span><span class="grow"><b>' + esc(q.s.slice(0, 46)) + (q.s.length > 46 ? '…' : '') + '</b>' +
@@ -4671,7 +4777,7 @@ function viewStudy() {
     '</div>' +
     '<div class="section"><div class="section-head"><h3>专项训练</h3></div><div class="list">' +
       navRow('warn', '错题本', g.wrongQ + ' 题 · 按错误次数复习', 'wrong', 'flag') +
-      navRow('blue', '不确定题', g.uncQ + ' 题 · 答对也保留', 'uncertain', 'alert') +
+      navRow('blue', '已移出的题', g.outQ + ' 题 · 不在学习范围，可恢复', 'uncertain', 'x') +
       navRow('ok', '收藏夹', g.favQ + ' 题', 'favorites', 'star') +
       navRow('teal', '章节专项', '按章掌握度逐章突破', 'mastery', 'chart') +
       navRow('warn', '薄弱知识点', '正确率偏低的知识点', 'weak', 'target') +
@@ -4709,7 +4815,7 @@ function wrongSwitchHtml() {
 }
 function wrongRecordList(bank, records) {
   if (!bank) return [];
-  return (bank.questions || []).filter(q => { const r = records[q.i]; return r && (r.wrong || 0) > 0 && !r.wrongCleared; });
+  return (bank.questions || []).filter(q => { const r = records[q.i]; return r && !r.ex && (r.wrong || 0) > 0 && !r.wrongCleared; });
 }
 function loadWrongBank(id) {
   if (wrongBankCache[id]) return Promise.resolve(wrongBankCache[id]);
@@ -4776,7 +4882,7 @@ function wrongBoardHtml(bank, records, isOther) {
     html += '<div class="row" style="align-items:flex-start">' + (isOther ? '<div class="grow">' : '<button class="grow" data-action="open-q" data-id="' + q.i + '" style="text-align:left;background:none">') +
       '<b style="font-size:.86rem">' + esc(String(q.s || '').slice(0, 60)) + (String(q.s || '').length > 60 ? '…' : '') + '</b>' +
       '<span class="sub"><span class="chip bad">错 ' + (r.wrong || 0) + ' 次</span><span class="chip">' + esc(KIND_NAME[q.k] || q.k || '') + '</span><span class="chip">' + esc(q.cn || '') + '</span>' +
-      (r.mastered ? '<span class="chip ok">已掌握</span>' : '') + (r.familiar ? '<span class="chip teal">已标熟</span>' : '') + (r.unc ? '<span class="chip warn">不确定</span>' : '') + '</span>' + (isOther ? '</div>' : '</button>') +
+      (r.mastered ? '<span class="chip ok">已掌握</span>' : '') + (r.familiar ? '<span class="chip teal">已标熟</span>' : '') + (r.ex ? '<span class="chip warn">已移出</span>' : '') + '</span>' + (isOther ? '</div>' : '</button>') +
       (isOther ? '' : '<span style="display:flex;flex-direction:column;gap:4px">' +
       '<button class="icon-btn" data-action="toggle-mastered" data-id="' + q.i + '" title="' + (r.mastered ? '重新加入复习' : '标记已掌握') + '">' + (r.mastered ? icon('refresh', 17) : icon('check', 17)) + '</button>' +
       '<button class="icon-btn" data-action="toggle-familiar" data-id="' + q.i + '" title="' + (r.familiar ? '取消标熟' : '标为熟悉') + '" style="' + (r.familiar ? 'color:var(--warn)' : '') + '">' + icon('star', 17) + '</button></span>') + '</div>';
@@ -4784,19 +4890,18 @@ function wrongBoardHtml(bank, records, isOther) {
   return html + '</div>';
 }
 
-/* ---------- 不确定 / 收藏 ---------- */
+/* ---------- 已移出 / 收藏 ---------- */
 function viewUncertain() {
-  const items = allUnc();
-  let html = '<div class="page-head"><div><h2>不确定题</h2><div class="desc">' + items.length + ' 题 · 无论答对与否都会保留</div></div>' +
-    '<button class="btn sm soft" data-action="start-unc" ' + (items.length ? '' : 'disabled') + '>专项练习</button></div>';
-  if (!items.length) return html + emptyState('flag', '还没有标记不确定的题', '做题时点击「不确定」即可加入，答对也不会自动移除。');
+  const items = outList().sort((a, b) => (state.records[b.i].exAt || 0) - (state.records[a.i].exAt || 0));
+  let html = '<div class="page-head"><div><h2>已移出的题</h2><div class="desc">' + items.length + ' 题 · 不在学习范围，练习、背题、抽题、考试里都不再出现</div></div>' +
+    '<button class="btn sm soft" style="white-space:nowrap;flex:none" data-action="restore-all" ' + (items.length ? '' : 'disabled') + '>全部恢复</button></div>';
+  if (!items.length) return html + emptyState('check', '没有移出的题', '做题时点「移出范围」，这道题以后就不再出现。题目不会删除，随时能在这里恢复。');
   html += '<div class="list">';
   for (const q of items) {
-    const r = state.records[q.i];
     html += '<div class="row"><button class="grow" data-action="open-q" data-id="' + q.i + '" style="text-align:left">' +
       '<b style="font-size:.86rem">' + esc(q.s.slice(0, 60)) + (q.s.length > 60 ? '…' : '') + '</b>' +
-      '<span class="sub"><span class="chip warn">标记 ' + r.uncN + ' 次</span><span class="chip">' + KIND_NAME[q.k] + '</span><span class="chip">' + esc(q.cn) + '</span></span></button>' +
-      '<button class="icon-btn" data-action="toggle-unc" data-id="' + q.i + '" title="移出">' + icon('x', 17) + '</button></div>';
+      '<span class="sub"><span class="chip">' + KIND_NAME[q.k] + '</span><span class="chip">' + esc(q.cn) + '</span></span></button>' +
+      '<button class="btn ghost sm" data-action="toggle-out" data-id="' + q.i + '">恢复</button></div>';
   }
   return html + '</div>';
 }
@@ -4844,7 +4949,7 @@ function viewMastery() {
   const list = allChapterStats();
   const g = globalStats();
   const avg = Math.round(sum(list.map(s => s.score)) / list.length);
-  let html = '<div class="page-head"><div><h2>章节掌握度</h2><div class="desc">综合覆盖率、正确率、错题、不确定题与复习完成度</div></div></div>';
+  let html = '<div class="page-head"><div><h2>章节掌握度</h2><div class="desc">综合覆盖率、正确率、错题与复习完成度</div></div></div>';
   html += '<div class="card"><div class="mastery-head"><div><div class="tiny muted">全库平均掌握度</div><div class="big-num">' + avg + '</div></div>' +
     '<div style="flex:1"><div class="bar-line"><span>覆盖率 ' + g.coverage + '%</span><span>正确率 ' + g.accuracy + '%</span></div>' + progressBar(avg, avg >= 70 ? 'ok' : avg >= 40 ? '' : 'warn') + '</div></div>' +
     '<div class="chapter-meta"><span>未开始 <b>' + list.filter(s => s.level === 0).length + '</b> 章</span><span>学习中 <b>' + list.filter(s => s.level === 1).length + '</b></span><span>基本掌握 <b>' + list.filter(s => s.level === 2).length + '</b></span><span>熟练掌握 <b>' + list.filter(s => s.level === 3).length + '</b></span></div></div>';
@@ -4852,7 +4957,7 @@ function viewMastery() {
   for (const s of list) {
     html += '<button class="row chapter-row" data-action="open-chapter" data-cid="' + s.cid + '">' +
       '<span class="thumb">' + s.cid + '</span><span class="grow"><span class="chapter-top"><b>' + esc(s.name) + '</b><span class="lvl lvl-' + s.level + '">' + LEVEL_NAME[s.level] + '</span></span>' +
-      '<span class="sub">覆盖 ' + s.coverage + '% · 正确率 ' + (s.accuracy || '—') + '% · 错 ' + s.wrong + ' · 不确定 ' + s.unc + ' · 掌握度 ' + s.score + '</span>' +
+      '<span class="sub">覆盖 ' + s.coverage + '% · 正确率 ' + (s.accuracy || '—') + '% · 错 ' + s.wrong + ' · 掌握度 ' + s.score + '</span>' +
       '<span style="display:block;margin-top:7px">' + progressBar(s.score, s.level >= 3 ? 'ok' : s.level >= 1 ? '' : 'warn') + '</span></span></button>';
   }
   return html + '</div></div>';
@@ -4869,7 +4974,7 @@ function viewWeak() {
       html += '<button class="row" data-action="start-topic" data-topic="' + esc(t.name) + '">' +
         '<span class="thumb ' + (t.accuracy < 60 ? '' : 'teal') + '">' + (idx + 1) + '</span>' +
         '<span class="grow"><span class="chapter-top"><b>' + esc(t.name) + '</b>' + (t.inferred ? '<span class="chip warn">系统推测</span>' : '<span class="chip">原始标签</span>') + '</span>' +
-        '<span class="sub">' + t.total + ' 题 · 已练 ' + t.practiced + ' · 正确率 ' + (t.seen ? t.accuracy + '%' : '—') + ' · 错 ' + t.wrong + ' · 不确定 ' + t.unc + '</span>' +
+        '<span class="sub">' + t.total + ' 题 · 已练 ' + t.practiced + ' · 正确率 ' + (t.seen ? t.accuracy + '%' : '—') + ' · 错 ' + t.wrong + '</span>' +
         '<span style="display:block;margin-top:7px">' + progressBar(t.score, t.score >= 70 ? 'ok' : 'warn') + '</span></span></button>';
     });
     html += '</div>';
@@ -4877,7 +4982,7 @@ function viewWeak() {
   html += '<div class="section"><div class="card"><div class="card-title">统计说明</div><div class="small muted" style="line-height:1.8">' +
     '· 题库中 ' + (Q.length - untagged) + ' 题带原始考点标签，' + untagged + ' 题无标签。' +
     (untagged ? '<br>· 无标签题目按规则从章节名辅助归类，并明确标注「系统推测」，不作为原始题库数据。' : '') +
-    '<br>· 薄弱分 = (1-正确率)×45 + 错题占比×30 + 不确定占比×15 + 逾期复习占比×10。</div></div></div>';
+    '<br>· 薄弱分 = (1-正确率)×45 + 错题占比×30 + 逾期复习占比×10。</div></div></div>';
   return html;
 }
 
@@ -4972,7 +5077,7 @@ function viewSearch() {
   const term = searchTerm.trim();
   let html = '<div class="page-head"><div><h2>搜索</h2><div class="desc">题干、选项、解析、笔记、考点与章节</div></div></div>';
   html += '<div class="search-box">' + icon('search', 18) + '<input id="search-input" type="search" placeholder="题干 / 选项 / 解析 / 笔记 / 题号" value="' + esc(term) + '" autocomplete="off">' + '<button class="icon-btn" data-action="clear-search" aria-label="清空搜索"' + (term ? '' : ' hidden') + '>' + icon('x', 16) + '</button></div>';
-  html += '<div class="search-filters">' + [['all', '全部'], ['wrong', '错题'], ['unc', '不确定'], ['fav', '收藏'], ['unseen', '未练习'], ['note', '有笔记']].map(([k, label]) =>
+  html += '<div class="search-filters">' + [['all', '全部'], ['wrong', '错题'], ['unc', '已移出'], ['fav', '收藏'], ['unseen', '未练习'], ['note', '有笔记']].map(([k, label]) =>
     '<button class="chip' + (searchFilter === k ? ' on' : '') + '" data-action="search-filter" data-id="' + k + '">' + label + '</button>').join('') + '</div>';
   html += '<div class="section" id="search-results">' + searchResultsHtml() + '</div>';
   return html;
@@ -4990,10 +5095,10 @@ function searchResultsHtml() {
 function searchQuestions(term) {
   const t = term.toLowerCase().replace(/^第?(\d+)题?$/, '$1');
   const num = /^\d+$/.test(t) ? Number(t) : 0;
-  return Q.filter(q => {
+  return allQ().filter(q => {
     const r = state.records[q.i];
     if (searchFilter === 'wrong' && !(r && r.wrong > 0 && !r.wrongCleared)) return false;
-    if (searchFilter === 'unc' && !(r && r.unc)) return false;
+    if (searchFilter === 'unc' && !(r && r.ex)) return false;
     if (searchFilter === 'fav' && !(r && r.fav)) return false;
     if (searchFilter === 'unseen' && hasWork(r)) return false;
     if (searchFilter === 'note' && !(r && r.note)) return false;
@@ -5022,7 +5127,7 @@ function viewMe() {
   const g = globalStats();
   let html = '<div class="page-head"><div><h2>我的</h2><div class="desc">本地学习数据与设置</div></div></div>';
   html += '<div class="card"><div class="me-head"><div class="avatar">' + icon('heart', 24) + '</div><div><b>本地学习档案</b><div class="small muted">数据仅存于本机浏览器 · ' + Store.label + '</div></div></div></div>';
-  html += '<div class="section"><div class="stat-grid four">' + statCard('已练', g.practiced, '共 ' + Q.length + ' 题', 'play') + statCard('正确率', g.accuracy + '%', '累计 ' + g.seen + ' 次作答', 'target') + statCard('错题', g.wrongQ, '不确定 ' + g.uncQ, 'warn') + statCard('收藏', g.favQ, '笔记 ' + g.notes, 'star') + '</div></div>';
+  html += '<div class="section"><div class="stat-grid four">' + statCard('已练', g.practiced, '共 ' + Q.length + ' 题', 'play') + statCard('正确率', g.accuracy + '%', '累计 ' + g.seen + ' 次作答', 'target') + statCard('错题', g.wrongQ, '已移出 ' + g.outQ, 'warn') + statCard('收藏', g.favQ, '笔记 ' + g.notes, 'star') + '</div></div>';
   html += '<div class="section"><div class="list">' +
     navRow('blue', '数据管理', '备份 · 恢复 · 迁移 · 清理', 'data', 'download') +
     navRow('teal', '系统设置', '主题 · 字号 · 行距 · 题卡密度', 'settings', 'gear') +
@@ -5040,7 +5145,7 @@ function viewData() {
   let html = '<div class="page-head"><div><h2>数据管理</h2><div class="desc">导出 / 导入 / 迁移 / 清理</div></div></div>';
   html += '<div class="card"><div class="card-title">存储状态</div><div class="kv">' +
     '<span class="k">存储方式</span><span class="v">' + st.label + '</span>' +
-    '<span class="k">记录题数</span><span class="v">' + st.records + ' / ' + Q.length + '</span>' +
+    '<span class="k">记录题数</span><span class="v">' + st.records + ' / ' + allQ().length + '</span>' +
     '<span class="k">数据大小</span><span class="v">' + (st.bytes / 1024).toFixed(1) + ' KB</span>' +
     '<span class="k">最近保存</span><span class="v">' + (st.saved ? fmtDate(st.saved) + ' ' + new Date(st.saved).toTimeString().slice(0, 5) : '—') + '</span>' +
     '<span class="k">待迁移旧记录</span><span class="v">' + (state.pending || []).length + '</span></div>' +
@@ -5048,7 +5153,7 @@ function viewData() {
   html += '<div class="section"><div class="card"><div class="card-title">备份与恢复</div>' +
     '<div class="btn-row"><button class="btn primary" data-action="export">导出学习数据（JSON）</button>' +
     '<button class="btn ghost" data-action="import">导入学习数据</button></div>' +
-    '<div class="small muted" style="margin-top:10px;line-height:1.7">导出包含：答题历史、错题、收藏、不确定、复习状态、掌握度、考试记录、学习日历、笔记、纠错、计划与设置。导入时先校验格式与题库版本，预览后再选择「合并」或「完整恢复」，绝不静默覆盖。</div>' +
+    '<div class="small muted" style="margin-top:10px;line-height:1.7">导出包含：答题历史、错题、收藏、移出范围、复习状态、掌握度、考试记录、学习日历、笔记、纠错、计划与设置。导入时先校验格式与题库版本，预览后再选择「合并」或「完整恢复」，绝不静默覆盖。</div>' +
     '<input type="file" id="import-file" accept="application/json,.json" style="display:none"></div></div>';
   html += '<div class="section"><div class="card"><div class="card-title">题库版本迁移</div><div class="small muted" style="line-height:1.7">导入来自其他题库版本的数据时，系统按稳定题目 ID 匹配。无法匹配的记录不会被删除，而是存放在「待迁移」区。</div>' +
     '<div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-action="view-pending">查看待迁移记录（' + (state.pending || []).length + '）</button></div></div></div>';
@@ -5085,7 +5190,7 @@ function viewSettings() {
       '<div class="field"><span>做题样式</span><div class="seg" style="width:100%">' +
         [['single', '逐题作答'], ['list', '整章展开']].map(([k, t]) => '<button class="' + (flowOpt('practiceStyle') === k ? 'on' : '') + '" data-action="set-pstyle" data-v="' + k + '">' + t + '</button>').join('') + '</div>' +
         '<div class="tiny muted" style="margin:6px 0 10px;line-height:1.6">「整章展开」和背题一样把整章按顺序排开，直接点选作答，答完当场出结果。</div></div>' +
-      sw('showTools', '底部快捷工具（收藏 / 不确定 / 笔记 / 纠错 / 熟悉）') +
+      sw('showTools', '底部快捷工具（收藏 / 移出范围 / 笔记 / 纠错 / 熟悉）') +
       sw('showTags', '章节与知识点标签') +
       '<label class="switch-row"><span>考试模式显示答题卡</span><input type="checkbox" id="set-sheet" ' + (s.showSheet ? 'checked' : '') + '></label>' +
       '</div></div>';
@@ -5105,13 +5210,13 @@ function viewVersion() {
       '<span class="k">题库版本</span><span class="v">' + v.version + '</span>' +
       '<span class="k">数据格式</span><span class="v">schema ' + v.schema + '</span>' +
       '<span class="k">生成日期</span><span class="v">' + v.generatedAt + '</span>' +
-      '<span class="k">题目总数</span><span class="v">' + Q.length + ' 题</span>' +
+      '<span class="k">题目总数</span><span class="v">' + allQ().length + ' 题</span>' +
       BANK.banks.map(b => '<span class="k">' + esc(b.name) + '</span><span class="v">' + b.count + ' 题</span>').join('') +
       '<span class="k">课程 / 章节</span><span class="v">' + BANK.courses.length + ' / ' + BANK.chapters.length + '</span></div>' +
-      '<div class="tiny muted" style="margin-top:10px;line-height:1.7">题号范围 ' + Q[0].n + '–' + Q[Q.length - 1].n + '，连续无缺号。题目 ID 唯一且稳定，用于跨版本迁移学习记录。</div></div>' +
+      '<div class="tiny muted" style="margin-top:10px;line-height:1.7">题号范围 ' + allQ()[0].n + '–' + allQ()[allQ().length - 1].n + '，连续无缺号。题目 ID 唯一且稳定，用于跨版本迁移学习记录。</div></div>' +
     '<div class="section"><div class="section-head"><h3>完整性校验</h3><span class="chip ' + (issues.length ? 'warn' : 'ok') + '">' + (issues.length ? issues.length + ' 项提示' : '全部通过') + '</span></div>' +
       '<div class="card">' + (issues.length ? '<ul class="issue-list">' + issues.map(i => '<li>' + i + '</li>').join('') + '</ul>' : '<div class="small muted">无重复 ID、无空题干、无缺失选项、无异常答案、章节归属完整。</div>') + '</div></div>' +
-    '<div class="section"><div class="card"><div class="card-title">题型分布</div>' + KINDS.filter(k => Q.some(q => q.k === k)).map(k => '<div class="bar-line" style="margin:6px 0 4px"><span>' + KIND_NAME[k] + '</span><span>' + Q.filter(q => q.k === k).length + ' 题</span></div>' + progressBar(pct(Q.filter(q => q.k === k).length, Q.length))).join('') + '</div></div>';
+    '<div class="section"><div class="card"><div class="card-title">题型分布</div>' + KINDS.filter(k => allQ().some(q => q.k === k)).map(k => '<div class="bar-line" style="margin:6px 0 4px"><span>' + KIND_NAME[k] + '</span><span>' + allQ().filter(q => q.k === k).length + ' 题</span></div>' + progressBar(pct(allQ().filter(q => q.k === k).length, allQ().length))).join('') + '</div></div>';
 }
 
 function viewQuestionDetail(id) {
@@ -5128,10 +5233,10 @@ function viewQuestionDetail(id) {
     '<span class="k">作答次数</span><span class="v">' + (r.seen || 0) + ' 次（对 ' + (r.ok || 0) + ' / 错 ' + (r.wrong || 0) + '）</span>' +
     '<span class="k">连对 / 阶段</span><span class="v">' + (r.streak || 0) + ' / ' + (r.stage || 0) + '</span>' +
     '<span class="k">下次复习</span><span class="v">' + (r.due ? fmtDate(r.due) : '—') + '</span>' +
-    '<span class="k">状态</span><span class="v">' + (r.fav ? '收藏 ' : '') + (r.unc ? '不确定 ' : '') + (r.wrong ? '错过 ' + r.wrong + ' 次' : '') + (r.mastered ? ' 已掌握' : '') + (r.hist ? ' · 历史 ' + r.hist.length + ' 条' : '') + '</span></div>' +
+    '<span class="k">状态</span><span class="v">' + (r.fav ? '收藏 ' : '') + (r.ex ? '已移出 ' : '') + (r.wrong ? '错过 ' + r.wrong + ' 次' : '') + (r.mastered ? ' 已掌握' : '') + (r.hist ? ' · 历史 ' + r.hist.length + ' 条' : '') + '</span></div>' +
     '<div class="btn-row" style="margin-top:12px">' +
       '<button class="btn soft sm" data-action="toggle-fav" data-id="' + id + '">' + (r.fav ? '取消收藏' : '收藏') + '</button>' +
-      '<button class="btn ghost sm" data-action="toggle-unc" data-id="' + id + '">' + (r.unc ? '取消不确定' : '标记不确定') + '</button>' +
+      '<button class="btn ghost sm" data-action="toggle-out" data-id="' + id + '">' + (r.ex ? '恢复到学习范围' : '移出范围') + '</button>' +
       '<button class="btn ghost sm" data-action="note-dialog" data-id="' + id + '">个人笔记' + (r.note ? ' ●' : '') + '</button>' +
       '<button class="btn ghost sm" data-action="issue-dialog" data-id="' + id + '">题目纠错' + (r.issues && r.issues.length ? ' (' + r.issues.length + ')' : '') + '</button>' +
       '<button class="btn primary sm" data-action="practice-one" data-id="' + id + '">单题练习</button>' +
@@ -5146,9 +5251,9 @@ function viewRandomSetup(bank) {
   return '<div class="page-head"><div><h2>随机抽题</h2><div class="desc">同一练习内不会重复抽取</div></div></div>' +
     '<div class="card">' + field('抽题数量', '<input id="rv-n" type="number" min="1" max="415" value="20">') +
     field('范围', '<select id="rv-bank"><option value="">全部题库</option>' + BANK.banks.map(b => '<option value="' + b.id + '"' + (bank === b.id ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select>') +
-    field('章节', '<select id="rv-chapter"><option value="">全部章节</option>' + BANK.chapters.map(c => '<option value="' + c.id + '">第' + c.id + '章 ' + esc(c.name) + '（' + c.count + '）</option>').join('') + '</select>') +
+    field('章节', '<select id="rv-chapter"><option value="">全部章节</option>' + BANK.chapters.map(c => '<option value="' + c.id + '">第' + c.id + '章 ' + esc(c.name) + '（' + (byChapter.get(c.id) || []).length + '）</option>').join('') + '</select>') +
     field('题型', '<select id="rv-kind"><option value="">全部客观题</option>' + KINDS.map(k => '<option value="' + k + '">' + KIND_NAME[k] + '（' + Q.filter(q => q.k === k && (q.k !== 'short' && q.k !== 'acu' && q.k !== 'case')) .length + '）</option>').join('') + '</select>') +
-    field('抽取条件', '<select id="rv-filter"><option value="">不限</option><option value="unseen">只抽未练习题</option><option value="wrong">只抽错题</option><option value="unc">只抽不确定题</option><option value="weak">优先薄弱章节</option></select>') +
+    field('抽取条件', '<select id="rv-filter"><option value="">不限</option><option value="unseen">只抽未练习题</option><option value="wrong">只抽错题</option><option value="weak">优先薄弱章节</option></select>') +
     '<button class="btn primary" data-action="do-random" style="margin-top:6px">开始抽题</button>' +
     '<div class="small muted" style="margin-top:10px">抽题范围仅包含可自动判分的客观题（单选、配伍、多选）；简答与病案题请在章节练习中自评学习。</div></div>';
 }
@@ -5197,7 +5302,7 @@ function render() {
     case 'exam': view = renderExam(); opts = { bare: true, hideNav: true }; break;
     case 'examReport': view = renderExamReport(argRaw); title = '考试报告'; opts = { nav: 'study', back: true, wide: true }; break;
     case 'wrong': title = '错题本'; view = viewWrong(); opts = { nav: 'study', back: true, wide: true }; break;
-    case 'uncertain': title = '不确定题'; view = viewUncertain(); opts = { nav: 'study', back: true, wide: true }; break;
+    case 'uncertain': title = '已移出的题'; view = viewUncertain(); opts = { nav: 'study', back: true, wide: true }; break;
     case 'favorites': title = '收藏夹'; view = viewFav(); opts = { nav: 'study', back: true, wide: true }; break;
     case 'review': title = '遗忘曲线复习'; view = viewReview(); opts = { nav: 'study', back: true, wide: true }; break;
     case 'mastery': title = '学习统计'; view = viewMastery(); opts = { nav: 'mastery', wide: true }; break;
@@ -5254,9 +5359,10 @@ function onClick(e) {
       if (!q) break;
       const on = toggleFav(q); render(); toast(on ? '已收藏' : '已取消收藏'); break;
     }
-    case 'toggle-unc': {
-      if (!q) break;
-      const on = toggleUnc(q); render(); toast(on ? '已标记为不确定' : '已取消不确定标记'); break;
+    case 'toggle-out': if (q) outToggle(q); break;
+    case 'restore-all': {
+      outList().forEach(x => { state.records[x.i].ex = false; });
+      Store.schedule(); render(); toast('已全部恢复'); break;
     }
     case 'toggle-mastered': {
       if (!q) break;
@@ -5292,10 +5398,9 @@ function onClick(e) {
     case 'do-exam': doExam(); break;
     case 'start-review': startReview(); break;
     case 'start-wrong': startWrong(el.dataset.bank || '', el.dataset.chapter); break;
-    case 'start-unc': startUnc(); break;
     case 'start-fav': startFav(); break;
     case 'start-topic': startTopic(el.dataset.topic); break;
-    case 'practice-one': practiceStart([id], '单题练习', '', null); break;
+    case 'practice-one': if (isOut(id)) { toast('这题已移出范围，恢复后才能练习'); break; } practiceStart([id], '单题练习', '', null); break;
     case 'wrong-sort': wrongSort = el.dataset.v; render(); break;
     case 'wrong-hide': wrongHideMastered = !wrongHideMastered; render(); break;
     case 'wrong-clear': confirmDialog('清空错题本？', '会清除所有题目的错误次数与已掌握标记，历史作答记录保留。此操作不可撤销。', () => { clearWrong(); }); break;
@@ -5311,7 +5416,7 @@ function onClick(e) {
     case 'export': doExport(); break;
     case 'import': { const f = $('#import-file'); if (f) f.click(); break; }
     case 'view-pending': pendingDialog(); break;
-    case 'clear-records': confirmDialog('清空全部学习记录？', '将删除答题记录、错题、收藏、不确定、笔记、纠错与复习计划进度。原始题库不受影响。建议先导出备份。', () => { state.records = {}; state.session = null; saveState(); render(); toast('学习记录已清空'); }); break;
+    case 'clear-records': confirmDialog('清空全部学习记录？', '将删除答题记录、错题、收藏、移出范围标记、笔记、纠错与复习计划进度。原始题库不受影响。建议先导出备份。', () => { state.records = {}; state.session = null; saveState(); render(); toast('学习记录已清空'); }); break;
     case 'clear-exams': confirmDialog('清空考试记录？', '所有模拟考试报告将被删除。', () => { state.exams = []; state.examSession = null; saveState(); render(); toast('考试记录已清空'); }); break;
     case 'clear-days': confirmDialog('清空学习日历？', '每日做题量、正确率与学习时长统计将被清零。', () => { state.days = {}; saveState(); render(); toast('学习日历已清空'); }); break;
     case 'exam-quit': examQuit(); break;
@@ -5388,7 +5493,6 @@ function doRandom() {
   let list = Q.filter(q => !q.x && (!bank || q.b === bank) && (!cid || q.c === cid) && (!kind || q.k === kind));
   if (filter === 'unseen') list = list.filter(q => !hasWork(state.records[q.i]));
   if (filter === 'wrong') list = list.filter(q => { const r = state.records[q.i]; return r && r.wrong > 0; });
-  if (filter === 'unc') list = list.filter(q => { const r = state.records[q.i]; return r && r.unc; });
   if (!list.length) { toast('当前条件下没有可用题目'); return; }
   let ids = list.map(q => q.i);
   if (filter === 'weak') {
@@ -5422,10 +5526,6 @@ function startWrong() {
   const list = allWrong().filter(q => !wrongHideMastered || !(state.records[q.i] || {}).mastered);
   if (!list.length) { toast('没有可练习的错题'); return; }
   practiceStart(list.map(q => q.i), '错题专项练习', list.length + ' 题');
-}
-function startUnc() {
-  const list = allUnc(); if (!list.length) { toast('没有标记不确定的题目'); return; }
-  practiceStart(list.map(q => q.i), '不确定题专项练习', list.length + ' 题');
 }
 function startFav() {
   const list = allFav(); if (!list.length) { toast('收藏夹是空的'); return; }
@@ -5468,7 +5568,7 @@ function openDay(day) {
 
 /* ---------------- 数据导入导出 ---------------- */
 function doExport() {
-  const payload = { app: '悬壶', schema: 2, bankVersion: BANK.meta.version, bankTotal: Q.length, exportedAt: Date.now(), data: Store.snapshot() };
+  const payload = { app: '悬壶', schema: 2, bankVersion: BANK.meta.version, bankTotal: allQ().length, exportedAt: Date.now(), data: Store.snapshot() };
   const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -5559,19 +5659,19 @@ function pendingDialog() {
 function integrityCheck() {
   const out = [];
   const seen = new Set(), dup = [];
-  Q.forEach(q => { if (seen.has(q.i)) dup.push(q.i); seen.add(q.i); });
+  allQ().forEach(q => { if (seen.has(q.i)) dup.push(q.i); seen.add(q.i); });
   if (dup.length) out.push('重复题目 ID：' + dup.length + ' 个');
-  const emptyStem = Q.filter(q => !q.s || !q.s.trim()).length;
+  const emptyStem = allQ().filter(q => !q.s || !q.s.trim()).length;
   if (emptyStem) out.push('空题干：' + emptyStem + ' 题');
-  const choiceNoOpt = Q.filter(q => isChoice(q) && (!q.o || q.o.length < 2)).length;
+  const choiceNoOpt = allQ().filter(q => isChoice(q) && (!q.o || q.o.length < 2)).length;
   if (choiceNoOpt) out.push('客观题选项缺失：' + choiceNoOpt + ' 题');
-  const badAns = Q.filter(q => isChoice(q) && (!q.a.length || q.a.some(x => !OPT.includes(x)))).length;
+  const badAns = allQ().filter(q => isChoice(q) && (!q.a.length || q.a.some(x => !OPT.includes(x)))).length;
   if (badAns) out.push('客观题答案异常：' + badAns + ' 题');
-  const noChapter = Q.filter(q => !chapterMap.has(q.c)).length;
+  const noChapter = allQ().filter(q => !chapterMap.has(q.c)).length;
   if (noChapter) out.push('章节归属缺失：' + noChapter + ' 题');
-  const noAnsText = Q.filter(q => !q.a || !q.a.length).length;
+  const noAnsText = allQ().filter(q => !q.a || !q.a.length).length;
   if (noAnsText) out.push('无答案题目：' + noAnsText + ' 题（不参与自动评分）');
-  const noExp = Q.filter(q => !q.e || q.e === '—').length;
+  const noExp = allQ().filter(q => !q.e || q.e === '—').length;
   if (noExp) out.push('暂无解析：' + noExp + ' 题（显示为“暂无解析”）');
   return out;
 }
@@ -6056,11 +6156,11 @@ function clearChapterProgress(cid) {
   (byChapter.get(cid) || []).forEach(q => {
     const r = state.records[q.i];
     if (!r) return;
-    // 仅清空作答进度，保留收藏/不确定/笔记/纠错
+    // 仅清空作答进度，保留收藏/移出范围/笔记/纠错
     r.seen = 0; r.ok = 0; r.bad = 0; r.wrong = 0; r.wrongAt = 0;
     r.selfOk = 0; r.selfBad = 0; r.streak = 0; r.stage = 0; r.due = 0; r.last = 0; r.lastOk = undefined;
     r.hist = []; r.mastered = false; r.firstSeen = 0; r.firstOk = null; r.wrongOptions = []; r.familiar = false; r.familiarAt = 0;
-    if (!r.fav && !r.unc && !r.note && !(r.issues || []).length) delete state.records[q.i];
+    if (!r.fav && !r.ex && !r.note && !(r.issues || []).length) delete state.records[q.i];
   });
   if (state.chapterPos) delete state.chapterPos[cid];
   Store.schedule();
@@ -6190,7 +6290,7 @@ function renderPractice() {
 
   main += '<div class="quiz-actions">' +
     '<button class="icon-btn" data-action="toggle-fav" data-id="' + cur.i + '" aria-label="收藏" style="' + (r.fav ? 'color:var(--warn)' : '') + '">' + icon('star', 20) + '</button>' +
-    '<button class="icon-btn" data-action="toggle-unc" data-id="' + cur.i + '" aria-label="不确定" style="' + (r.unc ? 'color:var(--warn)' : '') + '">' + icon('flag', 20) + '</button>' +
+    '<button class="icon-btn" data-action="toggle-out" data-id="' + cur.i + '" aria-label="移出范围">' + icon('x', 20) + '</button>' +
     '<button class="icon-btn" data-action="note-dialog" data-id="' + cur.i + '" aria-label="笔记" style="' + (r.note ? 'color:var(--blue)' : '') + '">' + icon('edit', 20) + '</button>' +
     '<button class="icon-btn" data-action="issue-dialog" data-id="' + cur.i + '" aria-label="纠错">' + icon('alert', 20) + '</button>' +
     '<span class="grow"></span>' +
@@ -6306,8 +6406,14 @@ function redoCurrent() {
   if (s.done) delete s.done[q.i];
   delete s.answers[q.i];
   if (s.revealed) delete s.revealed[q.i];
+  if (s.expOpen) delete s.expOpen[q.i];
+  // 章节记录里的旧答案一起清掉，否则退出再进又会冒出来
+  const se = s.chapterSid && state.chapterSessions[s.chapterSid];
+  if (se && se.answers) delete se.answers[q.i];
   s.updatedAt = Date.now();
   saveState(); render();
+  const card = document.getElementById('q-card');
+  if (card && card.getBoundingClientRect().top < 0) scrollTop();
   toast('已重置本题，可重新作答', 1400);
 }
 
@@ -6420,7 +6526,7 @@ function practiceKeyNav(e) {
     return;
   }
   if (/^[fF]$/.test(key)) { e.preventDefault(); toggleFav(q); saveState(); render(); return; }
-  if (/^[uU]$/.test(key)) { e.preventDefault(); toggleUnc(q); saveState(); render(); }
+
 }
 /* ===== views2.js ===== */
 /* ================= 悬壶 · 页面（题库/首页/引导/编辑） ================= */
@@ -6561,17 +6667,19 @@ function viewChapters() {
   const done = total.reduce((s, x) => s + x.practiced, 0);
   html += '<div class="card tight"><div class="bar-line" style="margin:0 0 5px"><span>本库覆盖</span><span><b>' + done + '</b> / ' + Q.length + ' 题</span></div>' + progressBar(pct(done, Q.length)) + '</div>';
   html += '<div class="section"><div class="section-head"><h3>章节练习</h3><span class="small muted">顺序推进</span></div><div class="list">';
+  const rows = [];
   for (const s of total) {
     const cnt = (byChapter.get(s.cid) || []).length;
     if (!cnt) continue;
-    html += '<div class="ch-item"><button class="row chapter-row" data-action="start-chapter" data-cid="' + s.cid + '">' +
-      '<span class="thumb">' + chapterNum(s.cid) + '</span><span class="grow"><b>' + chapterTitle(s.cid) + '</b>' +
-      '<span class="sub">' + cnt + ' 题 · 已做 ' + s.practiced + ' · 掌握 ' + s.score + '%</span>' + progressBar(pct(s.practiced, cnt)) + '</span>' +
-      '<span class="chip ' + (s.level >= 3 ? 'green' : s.level >= 2 ? 'blue' : '') + '">' + (LEVEL_NAME[s.level] || '未开始') + '</span></button>' +
+    const cp = chProg(byChapter.get(s.cid));
+    rows.push({ cid: s.cid, html: '<div class="ch-item"><button class="row chapter-row" data-action="start-chapter" data-cid="' + s.cid + '">' +
+      '<span class="thumb">' + partNum(s.cid) + '</span><span class="grow"><b>' + esc(partOf(s.cid).part ? partOf(s.cid).name : chapterTitle(s.cid)) + '</b>' +
+      '<span class="sub">' + cnt + ' 题 · 已做 ' + s.practiced + ' · 掌握 ' + s.score + '%' + (cp.sa ? ' <span class="sa-tip">含简答 ' + cp.sa + ' 题</span>' : '') + '</span>' + progressBar(pct(cp.done, cp.total)) + '</span>' +
+      (cp.complete ? '<span class="chip ok">已完成</span>' : '<span class="chip ' + (s.level >= 3 ? 'green' : s.level >= 2 ? 'blue' : '') + '">' + (LEVEL_NAME[s.level] || '未开始') + '</span>') + '</button>' +
       '<div class="ch-acts"><button class="ch-study" data-action="ch-review" data-cid="' + s.cid + '">背题</button>' +
-      ((byChapter.get(s.cid) || []).some(q => hasWork(state.records[q.i])) ? '<button class="ch-study ch-redo" data-action="chr-redo" data-cid="' + s.cid + '">重做</button>' : '') + '</div></div>';
+      ((byChapter.get(s.cid) || []).some(q => hasWork(state.records[q.i])) ? '<button class="ch-study ch-redo" data-action="chr-redo" data-cid="' + s.cid + '">重做</button>' : '') + '</div></div>' });
   }
-  html += '</div></div>';
+  html += partTree(rows, lastChapterId()) + '</div></div>';
   return html;
 }
 
@@ -6673,7 +6781,7 @@ function viewData() {
     '<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" data-action="snapshot-create">立即创建恢复点</button></div></div></div>' +
     '<div class="section"><div class="section-head"><h3 style="color:var(--bad)">清除记录</h3></div><div class="card tight">' +
     '<button class="btn danger sm" data-action="wipe-records">清除所有做题记录</button>' +
-    '<div class="tiny muted" style="margin-top:8px;line-height:1.7">清掉所有题库的作答、错题本、掌握度、练习进度、考试记录和学习日历。题库、纠错、收藏、不确定和笔记保留。</div></div></div>';
+    '<div class="tiny muted" style="margin-top:8px;line-height:1.7">清掉所有题库的作答、错题本、掌握度、练习进度、考试记录和学习日历。题库、纠错、收藏、移出范围和笔记保留。</div></div></div>';
 }
 
 /* ---------- 我的（入口整合） ---------- */
@@ -6689,7 +6797,9 @@ function viewMe() {
       navRow('teal', '导出与备份', '全部备份与恢复', 'data', 'down')) +
     group('关于', navRow('violet', '使用引导', '数据保存在哪里、如何换设备', 'guide', 'check') +
       navRow('amber', '更新公告', 'v' + APP.version, 'update', 'alert') +
-      navRow('gray', '版本与完整性', '自检与数据统计', 'version', 'target'));
+      navRow('gray', '版本与完整性', '自检与数据统计', 'version', 'target')) +
+    group('反馈与声明', actRow('copy-mail', 'blue', '反馈邮箱', CONTACT_MAIL + ' · 点击复制', 'edit') +
+      actRow('about-dialog', 'gray', '声明', '开源、非商用；素材版权与数据说明', 'alert'));
   return html;
 }
 
@@ -6740,7 +6850,7 @@ function renderCustom(r) {
   if (['banks', 'chapters', 'bankForm', 'bankDetail', 'qedit', 'guide', 'update', 'data', 'chist', 'chreview'].indexOf(name) < 0) return false;
   let view = '', title = '', opts = { nav: 'library', wide: true };
   if (name === 'banks') { view = viewBanks(); title = '题库管理'; opts = { nav: 'library', wide: true }; }
-  else if (name === 'chapters') { view = viewChapters(); title = BANK ? BANK.name : '章节练习'; opts = { nav: 'library', wide: true }; }
+  else if (name === 'chapters') { view = viewChapters(); title = BANK ? BANK.name : '章节练习'; opts = { nav: 'library', back: Store.index.length > 1, wide: true }; }
   else if (name === 'bankForm') { view = viewBankForm(r.arg); title = r.arg ? '编辑题库' : '新建题库'; opts = { nav: 'library', back: true }; }
   else if (name === 'bankDetail') { view = viewBankDetail(); title = BANK ? BANK.name : '题库'; opts = { nav: 'library', back: true, wide: true }; }
   else if (name === 'qedit') {
@@ -6767,29 +6877,35 @@ function renderCustom(r) {
   return true;
 }
 
+const CONTACT_MAIL = 'uo1auan@163.com';
+const PROJECT_URL = 'https://github.com/uoiaua6n/Xuanhu';
+function actRow(action, color, title, sub, ic) {
+  return '<button class="row" data-action="' + action + '"><span class="thumb ' + color + '">' + icon(ic, 17) + '</span><span class="grow"><b>' + title + '</b><span class="sub">' + sub + '</span></span><span class="chev">' + icon('arrow', 16) + '</span></button>';
+}
+function aboutDialog() {
+  openDialog('<div class="dlg-title">声明</div><div class="about-body">' +
+    '<p>悬壶为个人学习用途的开源项目，非商用、不盈利。</p>' +
+    '<p>本应用中使用的图片素材如涉及版权问题，请通过邮箱 ' + CONTACT_MAIL + ' 联系作者，将在核实后第一时间删除或替换。</p>' +
+    '<p>题库、讲义等学习资料由使用者自行导入，不在本应用分发范围内，请使用者自行确保来源合法。</p>' +
+    '<p>所有学习数据保存在本机浏览器中，不会上传至任何服务器，请定期备份以防丢失。</p>' +
+    '<p>项目地址：<a href="' + PROJECT_URL + '" target="_blank" rel="noopener">' + PROJECT_URL + '</a></p></div>' +
+    '<div class="btn-row" style="margin-top:12px"><button class="btn primary" data-action="close-dialog">知道了</button></div>', { small: false, scroll: true });
+}
+document.addEventListener('click', function (e) {
+  const el = e.target.closest('[data-action="copy-mail"], [data-action="about-dialog"]');
+  if (!el) return;
+  if (el.dataset.action === 'about-dialog') aboutDialog();
+  else { copyText(CONTACT_MAIL); toast('邮箱已复制：' + CONTACT_MAIL, 2200); }
+});
+
 function updateItems() {
   return [
-    '新增讲义阅读：导入讲义包后按科目、章节看讲义，表格、高亮重点、双链跳转都支持',
-    '底部「题库」改为「资料」，里面可以在题库和讲义之间切换',
-    '讲义新增挖空背诵：高亮重点先遮住，点一下翻开，也可全部翻开',
-    '讲义可标记学过 / 待复习，列表按状态筛选并显示进度；标记随备份和整包带走',
-    '修复讲义页左上角返回会跳回首页的问题',
-    '讲义可以全文搜索；重复导入同名讲义包会先问你覆盖还是另存',
-    '讲义单独保存在本机，不影响题库和做题记录；导出全部备份、整包导出都会带上讲义，恢复时按名称合并',
-    '讲义搜索：标题匹配排在前面，点结果直接跳到关键词处',
-    '修复讲义试用版的问题：备份可能漏掉讲义、恢复后讲义被清空；同时重复导入多个讲义包只处理一个；部分 #、\\ 符号原样显示',
-    '新增本地恢复点：删除题库、覆盖恢复、清除记录前自动留底（导出与备份里可恢复，最多 3 份）',
-    '超过 7 天没备份且做过新题时，首页会提醒导出备份',
-    '首页待复习现在包含逾期题；正确率改看首答正确率，更接近真实掌握程度',
-    '保存更省电：没有变化时不再重复写入；保存失败会明确提醒',
-    '做题页支持键盘：A–E / 1–5 选选项，回车提交或下一题，F 收藏，U 不确定',
-    '搜索可以搜解析和笔记，并按错题 / 不确定 / 收藏 / 未练习 / 有笔记筛选，关键词会高亮',
-    '首页题库卡片不再放删除按钮，减少误触',
-    '修好了搜索页放大镜和叉号错位',
-    '修正首答正确率：以前做过的题按最早一次作答算，纠错后跟着重判',
-    '修复保存瞬间又操作时可能漏存的问题',
-    '恢复点创建失败时会先问你，不再直接删除或覆盖',
-    '深色模式下备份提醒看不清的问题已修复，搜索筛选按钮跟随主题色'
+    '「不确定」换成「移出范围」：不考的题以后不再出现，可在「练习 → 已移出的题」恢复',
+    '章节的选择题做完就算完成；有简答题的章节会标出来',
+    '修复几处乱跳：重做本题后旧答案又出现、自动下一题连跳、换题后页面停在半中间',
+    '「我的」里新增反馈邮箱和声明',
+    '3.8.0：进入题库后可返回选题库 / 讲义界面，修复讲义和系统返回键',
+    '3.8.0：章节目录分级，题库按 篇 → 章，讲义按 篇 → 章 → 节'
   ];
 }
 
@@ -6909,7 +7025,7 @@ async function saveQuestion(qid) {
     q = byId.get(qid);
     if (!q) { toast('题目不存在'); return; }
   } else {
-    q = { i: 'U' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), n: Q.length + 1, k: kind, s: stem, o: lettered, a: answer, e: exp, c: cid, cn: ch.name || cid, t: [], b: 'all', g: '', x: false, hist: undefined };
+    q = { i: 'U' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), n: allQ().length + 1, k: kind, s: stem, o: lettered, a: answer, e: exp, c: cid, cn: ch.name || cid, t: [], b: 'all', g: '', x: false, hist: undefined };
   }
   const oldKey = q.k + '|' + (q.a || []).slice().sort().join('\n');
   q.k = kind; q.s = stem; q.o = lettered; q.a = answer; q.e = exp; q.c = cid; q.cn = ch.name || cid;
@@ -7076,7 +7192,7 @@ function sideToolsHtml(q) {
     '<span class="ti">' + icon(ic, 20) + '</span><span class="tl">' + label + '</span></button>';
   return '<div class="side-tools pos-' + esc(pos) + '">' +
     b('toggle-fav', 'star', '收藏', r.fav) +
-    b('toggle-unc', 'flag', '不确定', r.unc) +
+    b('toggle-out', 'x', '移出范围', false) +
     b('note-dialog', 'edit', '笔记', r.note) +
     b('issue-dialog', 'alert', '纠错', (r.issues || []).length) +
     b('toggle-familiar', 'check', '熟悉', r.familiar) +
@@ -7340,7 +7456,13 @@ function gradeCurrent() {
   recordSessionAnswer(q, sel, ok);
   saveState();
   render();
-  if (ok && state.settings.autoNext) setTimeout(() => { if (state.route.name === 'practice') nextQ(); }, 500);
+  if (ok && state.settings.autoNext) autoNextLater(s, q.i);
+}
+
+/* 自动下一题：这半秒里手动换过题、重做或退出了，就不再跳 */
+function autoNextLater(s, qid) {
+  const at = s.idx;
+  setTimeout(() => { if (state.route.name === 'practice' && state.session === s && s.idx === at && s.ids[at] === qid && s.done && s.done[qid]) nextQ(); }, 500);
 }
 
 function selfAssess(ok) {
@@ -7356,6 +7478,36 @@ function selfAssess(ok) {
   toast(ok ? '已记录：已掌握' : '已记录：需加强', 1200);
 }
 
+function outToggle(q) {
+  const s = state.session, inPractice = state.route.name === 'practice' && s && s.ids.includes(q.i);
+  const snap = inPractice ? { s, ids: s.ids.slice(), idx: s.idx, done: Object.assign({}, s.done), answers: Object.assign({}, s.answers) } : null;
+  const on = toggleOut(q);
+  if (inPractice && !s.ids.length) {
+    finishChapterSession(); state.session = null; saveState(); practiceLeave();
+    setTimeout(() => toast('本组题目已全部移出范围', 2200), 250);
+    return;
+  }
+  saveState(); render();
+  if (!on) { toast('已恢复到学习范围'); return; }
+  toastUndo('已移出范围，以后不再出现', () => {
+    toggleOut(q);
+    if (snap && state.session === snap.s) { snap.s.ids = snap.ids; snap.s.idx = snap.idx; snap.s.done = snap.done; snap.s.answers = snap.answers; }
+    saveState(); render();
+  });
+}
+function toastUndo(msg, undo) {
+  const wrap = document.getElementById('toast-wrap'); if (!wrap) return;
+  wrap.querySelectorAll('.toast-undo').forEach(x => x.remove());
+  const el = document.createElement('div');
+  el.className = 'toast toast-undo'; el.textContent = msg;
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = '撤销';
+  b.onclick = e => { e.stopPropagation(); el.remove(); undo(); };
+  el.appendChild(b); wrap.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => el.remove(), 4500);
+}
+
 function redoCurrent() {
   const s = state.session, q = currentQ(); if (!s || !q) return;
   const prev = s.done && s.done[q.i];
@@ -7363,8 +7515,14 @@ function redoCurrent() {
   if (s.done) delete s.done[q.i];
   delete s.answers[q.i];
   if (s.revealed) delete s.revealed[q.i];
+  if (s.expOpen) delete s.expOpen[q.i];
+  // 章节记录里的旧答案一起清掉，否则退出再进又会冒出来
+  const se = s.chapterSid && state.chapterSessions[s.chapterSid];
+  if (se && se.answers) delete se.answers[q.i];
   s.updatedAt = Date.now();
   saveState(); render();
+  const card = document.getElementById('q-card');
+  if (card && card.getBoundingClientRect().top < 0) scrollTop();
   toast('已重置本题，可重新作答', 1400);
 }
 
@@ -7411,7 +7569,7 @@ function jumpTo(n) {
   s.idx = n - 1;
   if (s.chapterId) saveChapterPos(s.chapterId, s.idx);
   if (window.innerWidth < 1280) panelOpen = false;
-  saveState(); practiceSyncReplace(); closeDialog(); render();
+  saveState(); practiceSyncReplace(); closeDialog(); render(); scrollTop();
 }
 
 function practiceFinish() {
@@ -7440,11 +7598,10 @@ function listContextFor(type, id) {
   let ids = [], back = '', title = '';
   if (type === 'wrong') { ids = allWrong().map(q => q.i); back = 'wrong'; title = '错题专项练习'; }
   else if (type === 'fav') { ids = allFav().map(q => q.i); back = 'favorites'; title = '收藏练习'; }
-  else if (type === 'unc') { ids = allUnc().map(q => q.i); back = 'uncertain'; title = '不确定题练习'; }
   else if (type === 'review') { ids = dueQuestions().map(q => q.i); back = 'review'; title = '今日复习'; }
   else if (type === 'chapter') { const q = byId.get(id); ids = q ? (byChapter.get(q.c) || []).map(x => x.i) : [id]; back = 'chapter/' + (q ? q.c : ''); title = chapterTitle(q.c); }
   else if (type === 'chreview') { const q = byId.get(id); ids = q ? (byChapter.get(q.c) || []).map(x => x.i) : [id]; back = 'chreview/' + (q ? q.c : ''); title = q ? chapterTitle(q.c) : '练习'; }
-  else if (type === 'search') { ids = (searchQuestions(searchTerm || '') || []).map(q => q.i); back = 'search'; title = '搜索结果'; }
+  else if (type === 'search') { ids = (searchQuestions(searchTerm || '') || []).filter(q => !isOut(q.i)).map(q => q.i); back = 'search'; title = '搜索结果'; }
   else if (type === 'bank') { ids = Q.map(q => q.i); back = 'bankDetail'; title = BANK ? BANK.name : '题库'; }
   if (!ids.length) ids = [id];
   return { type, ids, back, title };
@@ -7452,6 +7609,7 @@ function listContextFor(type, id) {
 function openFromList(id) {
   const q = byId.get(id);
   if (!q) { toast('题目不存在'); return; }
+  if (isOut(id)) { go('q/' + id); return; }
   const r = (state.route && state.route.name) || 'home';
   const type = r === 'q' ? 'bank' : r;
   const ctx = listContextFor(type, id);
@@ -7517,7 +7675,7 @@ function chapterStartNow(cid, ids, title, startIdx, se) {
   // 恢复本会话内的作答，避免重复计数
   Object.keys(se.answers || {}).forEach(qid => {
     const a = se.answers[qid];
-    if (a) { s.answers[qid] = a.sel.slice(); s.done[qid] = a.ok ? 'ok' : 'bad'; }
+    if (a && s.ids.includes(qid)) { s.answers[qid] = a.sel.slice(); s.done[qid] = a.ok ? 'ok' : 'bad'; }
   });
   ids.forEach(qid => {
     const q = byId.get(qid), h = lastAttempt(qid);
@@ -7716,17 +7874,24 @@ document.addEventListener('click', function (e) {
 /* ================= 悬壶 v2.2 · 多题库入口 / 题库编辑 / 返回上下文 / 下一章 ================= */
 
 /* ---------- 1. 返回上下文 ---------- */
-let __trail = [], __lastPath = '', __suppressTrail = false;
+let __trail = [], __lastPath = '', __suppressTrail = false, __carryBack = false;
 const __scrollMem = {};
 function pathNow() { return (location.hash || '').replace(/^#\/?/, '') || 'home'; }
 const __renderV22 = render;
 render = function () {
   const p = pathNow();
   const __isPractice = p.split('/')[0] === 'practice';
-  if (!__suppressTrail && __lastPath && p !== __lastPath && __lastPath.split('/')[0] !== 'practice') {
-    __scrollMem[__lastPath] = window.scrollY;
-    if (!__isPractice) { __trail.push(__lastPath); if (__trail.length > 50) __trail.shift(); }
+  // 来过的历史记录（系统返回 / 前进 / 原地刷新）带着当时的返回栈，直接还原，不再当成新页面压栈
+  const __seen = history.state && Array.isArray(history.state.xhTrail) ? history.state : null;
+  const __moved = __lastPath && p !== __lastPath && __lastPath.split('/')[0] !== 'practice';
+  if (__moved) __scrollMem[__lastPath] = window.scrollY;
+  if (__seen) __trail = __seen.xhTrail.slice();
+  else {
+    let linked = __carryBack;
+    if (__moved && !__suppressTrail && !__isPractice) { __trail.push(__lastPath); if (__trail.length > 50) __trail.shift(); linked = true; }
+    try { history.replaceState({ xhTrail: __trail.slice(), xhBack: linked }, ''); } catch (e) {}
   }
+  __carryBack = false;
   __suppressTrail = false;
   const __root = p.split('/')[0];
   const __prevRoot = (__lastPath || '').split('/')[0];
@@ -7736,7 +7901,7 @@ render = function () {
   // 练习页始终只占一条历史记录：切题、切模式都只是改写这一条
   if (__isPractice) practiceSyncReplace();
   const root = p.split('/')[0];
-  if (__scrollMem[p] != null && ['chapter', 'wrong', 'favorites', 'uncertain', 'review', 'history', 'search', 'chist', 'chreview', 'bankDetail', 'banks', 'lectures'].indexOf(root) >= 0) {
+  if (__scrollMem[p] != null && ['chapters', 'chapter', 'wrong', 'favorites', 'uncertain', 'review', 'history', 'search', 'chist', 'chreview', 'bankDetail', 'banks', 'lectures'].indexOf(root) >= 0) {
     const y = __scrollMem[p];
     setTimeout(() => window.scrollTo(0, y), 0);
   }
@@ -7746,6 +7911,8 @@ function backNav() {
   const p = pathNow(), root = p.split('/')[0];
   if (root === 'practice') { quizExit(); return; }
   if (root === 'exam') { if (typeof examQuit === 'function') examQuit(); else go('home'); return; }
+  // 题库章节页的返回固定回到选题库界面（从首页进来的也一样）
+  if (root === 'chapters' && __trail[__trail.length - 1] !== 'library') { go('library', true); return; }
   let prev = __trail[__trail.length - 1];
   // 从章节练习历史进入单题详情：直接回到原章节页
   if (root === 'q' && prev && prev.indexOf('chist/') === 0) {
@@ -7755,9 +7922,9 @@ function backNav() {
     go('chapter/' + (se ? se.cid : ''), true);
     return;
   }
+  if (prev && history.state && history.state.xhBack) { history.back(); return; }
   if (prev) {
     __trail.pop();
-    __suppressTrail = true;
     go(prev, true);
     return;
   }
@@ -7767,7 +7934,7 @@ function backNav() {
     go(se ? 'chapter/' + se.cid : 'library', true);
     return;
   }
-  const fallback = { chreview: 'chapters', chapter: 'library', bankDetail: 'banks', bankForm: 'banks', qedit: 'bankDetail', q: 'library', data: 'me', settings: 'me', lecture: 'lectures' }[root] || 'home';
+  const fallback = { chreview: 'chapters', chapter: 'library', bankDetail: 'banks', bankForm: 'banks', qedit: 'bankDetail', q: 'library', data: 'me', settings: 'me', lecture: 'lectures', lectures: 'lectures' }[root] || 'home';
   __suppressTrail = true;
   go(fallback, true);
 }
@@ -7776,25 +7943,29 @@ function backNav() {
 function bankSummaryOf(bank, prog) {
   const records = (prog && prog.records) || {};
   let practiced = 0, okQ = 0, badQ = 0, ok = 0, bad = 0;
-  (bank.questions || []).forEach(q => {
+  const inScope = (bank.questions || []).filter(q => !(records[q.i] && records[q.i].ex));
+  inScope.forEach(q => {
     const r = records[q.i]; if (!r) return;
     if (hasWork(r)) practiced++;
     if ((r.ok || 0) > 0) okQ++;
     if ((r.wrong || 0) > 0) badQ++;
     ok += r.ok || 0; bad += r.bad || 0;
   });
-  const total = (bank.questions || []).length;
+  const total = inScope.length;
   return { total, practiced, okQ, badQ, ok, bad, accuracy: (ok + bad) ? Math.round(ok / (ok + bad) * 100) : 0, coverage: total ? Math.round(practiced / total * 100) : 0 };
 }
 function chapterDoneOf(bank, prog) {
   const records = (prog && prog.records) || {};
   const chs = bank.chapters || [];
   let done = 0;
+  let total = 0;
   chs.forEach(c => {
-    const list = (bank.questions || []).filter(q => q.c === c.id);
-    if (list.length && list.every(q => { const r = records[q.i]; return r && hasWork(r); })) done++;
+    const list = (bank.questions || []).filter(q => q.c === c.id && !(records[q.i] && records[q.i].ex));
+    if (!list.length) return;
+    total++;
+    if (chProg(list, records).complete) done++;
   });
-  return { done, total: chs.length };
+  return { done, total };
 }
 function bankPickCard(m) {
   const pr = progressOfBank(m.id), cur = m.id === currentBankId;
@@ -7900,7 +8071,7 @@ async function fillAllStats() {
 }
 
 /* ---------- 4. 题库编辑（章节 / 题目 / 解析） ---------- */
-function chapterQList(cid) { return byChapter.get(cid) || []; }
+function chapterQList(cid) { return allQ().filter(q => q.c === cid); }
 function nextChapterOf(cid) {
   const seq = (BANK.chapters || []).filter(c => chapterQList(c.id).length);
   const i = seq.findIndex(c => c.id === cid);
@@ -7917,7 +8088,7 @@ async function persistBank(msg) {
 }
 viewBankDetail = function () {
   if (!BANK) return emptyState('layers', '还没有打开题库', '', '<button class="btn primary" data-action="nav" data-to="banks">去题库管理</button>');
-  let html = '<div class="page-head"><div><h2>' + esc(BANK.name) + '</h2><div class="desc">' + esc(BANK.subject || '未填写科目') + ' · ' + Q.length + ' 题 · ' + (BANK.chapters || []).length + ' 章</div></div>' +
+  let html = '<div class="page-head"><div><h2>' + esc(BANK.name) + '</h2><div class="desc">' + esc(BANK.subject || '未填写科目') + ' · ' + allQ().length + ' 题 · ' + (BANK.chapters || []).length + ' 章</div></div>' +
     '<button class="btn primary sm" data-action="add-q">新增题目</button></div>';
   html += '<div class="btn-row" style="margin-bottom:10px"><button class="btn soft sm" data-action="rename-bank" data-id="' + BANK.id + '">编辑题库信息</button>' +
     '<button class="btn soft sm" data-action="ch-add">新增章节</button>' +
@@ -7936,11 +8107,11 @@ viewBankDetail = function () {
   });
   html += '</div></div></div>';
   // 题目管理
-  if (!Q.length) {
+  if (!allQ().length) {
     html += '<div class="empty-hero"><b>题库还是空的</b><p>可以逐题录入，或导入已有题库 JSON。</p><div class="btn-row"><button class="btn primary" data-action="add-q">新增题目</button><button class="btn soft" data-action="import-bank">导入题库</button></div></div>';
     return html;
   }
-  html += '<div class="section"><div class="section-head"><h3>题目管理</h3><span class="small muted">共 ' + Q.length + ' 题</span></div>';
+  html += '<div class="section"><div class="section-head"><h3>题目管理</h3><span class="small muted">共 ' + allQ().length + ' 题</span></div>';
   (BANK.chapters || []).forEach(c => {
     const list = chapterQList(c.id);
     if (!list.length) return;
@@ -8156,7 +8327,7 @@ function chrCard(q, info, pos, total) {
     '<div class="cr-head"><span class="cr-no">第 ' + q.n + ' 题</span><span class="tiny muted cr-pos">' + pos + ' / ' + total + '</span><span class="chip ' + (q.k === '多选' ? 'teal' : 'blue') + '">' + KIND_NAME[q.k] + '</span>' +
     (study ? '' : '<span class="chip ' + (g === 'ok' ? 'ok' : g === 'bad' ? 'bad' : g === 'seen' ? 'warn' : '') + '">' + CHR_LABEL[info.st] + '</span>') +
     (isAnyOf(q) ? '<span class="chip warn">多个答案均可</span>' : '') +
-    (q.fixed ? '<span class="chip warn">用户已修正</span>' : '') + (r.fav ? '<span class="chip">收藏</span>' : '') + (r.unc ? '<span class="chip warn">不确定</span>' : '') + '</div>' +
+    (q.fixed ? '<span class="chip warn">用户已修正</span>' : '') + (r.fav ? '<span class="chip">收藏</span>' : '') + '</div>' +
     '<div class="stem">' + esc(q.s) + '</div>';
   if (q.o && q.o.length) {
     h += chrOptions(q, info, hide);
@@ -8173,7 +8344,8 @@ function chrCard(q, info, pos, total) {
   else if (chrExp) h += (q.e && q.e !== '—') ? '<div class="explain"><b>解析</b><div>' + esc(q.e).replace(/\n/g, '<br>') + '</div></div>' : '<div class="explain empty">暂无解析</div>';
   if (!hide && r.note) h += '<div class="cr-note"><b>我的笔记</b><div>' + esc(r.note).replace(/\n/g, '<br>') + '</div></div>';
   h += '<div class="cr-foot">' + (study ? '<span></span>' : ((r.seen || 0) > 0 ? '<span class="tiny muted">累计作答 ' + r.seen + ' 次 · 对 ' + (r.ok || 0) + ' · 错 ' + (r.bad || 0) + '</span>' : '<span class="tiny muted">还没作答过</span>')) +
-    '<button class="btn ghost sm" data-action="open-q" data-id="' + q.i + '">单题详情</button></div></article>';
+    '<span class="cr-btns"><button class="btn ghost sm" data-action="toggle-out" data-id="' + q.i + '">移出范围</button>' +
+    '<button class="btn ghost sm" data-action="open-q" data-id="' + q.i + '">单题详情</button></span></div></article>';
   return h;
 }
 function redoHdrBtn(s) {
@@ -8232,17 +8404,18 @@ function redoChapter(cid) {
     '<div class="redo-opt"><button class="btn primary block" data-action="redo-keep" data-cid="' + cid + '">保留记录，重新做一遍</button>' +
     '<div class="tiny muted">从第 1 题开始新一轮，之前的对错、错题本和掌握度都不动。</div></div>' +
     '<div class="redo-opt"><button class="btn danger block" data-action="redo-clear" data-cid="' + cid + '">清空本章记录再重做</button>' +
-    '<div class="tiny muted">清掉本章的作答记录、掌握度、错题标记和练习历史，从零开始。收藏、不确定标记、笔记和纠错不受影响。</div></div>' +
+    '<div class="tiny muted">清掉本章的作答记录、掌握度、错题标记和练习历史，从零开始。收藏、移出范围、笔记和纠错不受影响。</div></div>' +
     '<button class="btn ghost block" data-action="close-dialog" style="margin-top:12px">取消</button>', { small: true });
 }
 function redoStart(cid) {
   Object.values(state.chapterSessions || {}).forEach(se => { if (se.cid === cid && se.status === 'active') { se.status = 'aborted'; se.updatedAt = Date.now(); } });
   const ids = (byChapter.get(cid) || []).map(q => q.i);
   chapterStartNow(cid, ids, chapterTitle(cid), 0);
+  window.scrollTo(0, 0);
   toast('已开始新一轮', 1400);
 }
 function redoClear(cid) {
-  const keep = ['fav', 'favAt', 'unc', 'uncAt', 'uncN', 'note', 'noteAt', 'issues'];
+  const keep = ['fav', 'favAt', 'ex', 'exAt', 'note', 'noteAt', 'issues'];
   (byChapter.get(cid) || []).forEach(q => {
     const r = state.records[q.i]; if (!r) return;
     const nr = blankRec(); keep.forEach(k => { if (r[k] !== undefined) nr[k] = r[k]; });
@@ -8787,8 +8960,8 @@ function chapNavHtml(cur, action) {
   if (list.length < 2) return '';
   return '<nav class="ch-nav" aria-label="章节导航">' + list.map((c, i) => {
     const cid = c.id, qs = byChapter.get(cid) || [];
-    const fin = qs.length && qs.every(q => hasWork(state.records[q.i]));
-    return '<button class="ch-nav-i' + (cid === cur ? ' on' : '') + (fin ? ' fin' : '') + '" data-action="' + action + '" data-cid="' + cid + '"><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + esc(chapterName(cid) || chapterLabel(cid)) + '</span></button>';
+    const fin = chProg(qs).complete;
+    return '<button class="ch-nav-i' + (cid === cur ? ' on' : '') + (fin ? ' fin' : '') + '" data-action="' + action + '" data-cid="' + cid + '"><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + esc(chapterName(cid) || chapterLabel(cid)) + (chProg(qs).sa ? '<u class="sa-tip">简答</u>' : '') + '</span></button>';
   }).join('') + '</nav>';
 }
 
@@ -8942,7 +9115,7 @@ function openChDrawer(mode, cur) {
     '<div class="chd-sub"><span>章节目录</span><span>' + list.length + ' 章</span></div><div class="chd-list">' +
     list.map(c => {
       const qs = byChapter.get(c.id) || [];
-      const fin = qs.length && qs.every(q => hasWork(state.records[q.i]));
+      const fin = chProg(qs).complete;
       return '<button class="chd-row' + (c.id === cur ? ' on' : '') + (fin ? ' fin' : '') + '" data-action="chd-pick" data-mode="' + mode + '" data-cid="' + c.id + '"><i>' + esc(chapterNum(c.id)) + '</i><span>' + esc(chapterName(c.id)) + '</span><em>' + qs.length + '</em></button>';
     }).join('') + '</div>';
   d.classList.add('open');
@@ -8996,11 +9169,11 @@ function chapNavHtml(cur, action) {
   return '<div class="ch-bar-row"><label class="ch-search"><input id="chr-q" type="search" placeholder="搜索题目或选项" value="' + esc(chrQuery) + '" autocomplete="off"></label></div><div class="tiny muted chr-hit" id="chr-hit" hidden></div>';
 }
 function chapListRows(mode, cur) {
-  return chapNavList().map(c => {
+  return partTree(chapNavList().map(c => {
     const qs = byChapter.get(c.id) || [];
-    const fin = qs.length && qs.every(q => hasWork(state.records[q.i]));
-    return '<button class="chd-row' + (c.id === cur ? ' on' : '') + (fin ? ' fin' : '') + '" data-action="chd-pick" data-mode="' + mode + '" data-cid="' + c.id + '" title="' + esc(chapterName(c.id)) + '"><i>' + esc(chapterNum(c.id)) + '</i><span>' + esc(chapterName(c.id)) + '</span><em>' + qs.length + '</em></button>';
-  }).join('');
+    const fin = chProg(qs).complete;
+    return { cid: c.id, html: '<button class="chd-row' + (c.id === cur ? ' on' : '') + (fin ? ' fin' : '') + '" data-action="chd-pick" data-mode="' + mode + '" data-cid="' + c.id + '" title="' + esc(chapterName(c.id)) + '"><i>' + esc(partNum(c.id)) + '</i><span>' + esc(partOf(c.id).name) + '</span>' + (chProg(qs).sa ? '<u class="sa-tip">简答</u>' : '') + '<em>' + qs.length + '</em></button>' };
+  }), cur);
 }
 function openChDrawer(mode, cur) {
   const list = chapNavList(), d = ensureChDrawer();
@@ -9082,15 +9255,15 @@ afterRender = function () {
   const b = (action, ic, label, on) =>
     '<button class="tool-btn' + (on ? ' on' : '') + '" data-action="' + action + '" data-id="' + q.i + '" aria-label="' + label + '" title="' + label + '"><span class="ti">' + icon(ic, 19) + '</span><span class="tl">' + label + '</span></button>';
   return '<div class="lp-tools">' +
-    (full ? b('toggle-fav', 'star', '收藏', r.fav) + b('toggle-unc', 'flag', '不确定', r.unc) + b('note-dialog', 'edit', '笔记', r.note) : '') +
+    (full ? b('toggle-fav', 'star', '收藏', r.fav) + b('toggle-out', 'x', '移出范围', false) + b('note-dialog', 'edit', '笔记', r.note) : '') +
     b('issue-dialog', 'alert', '纠错', (r.issues || []).length) +
     (full ? b('toggle-familiar', 'check', '熟悉', r.familiar) : '') +
     (done ? '<button class="btn ghost sm lp-redo" data-action="redo-q">重做本题</button>' : '') + '</div>';
 }
 ;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
 </script>
-<script data-xh>/* ===== 专项练习（错题 / 收藏 / 不确定）：退出后可接着做 ===== */
-const SP_TITLES = { '错题专项练习': 'wrong', '收藏题专项练习': 'fav', '不确定题专项练习': 'unc' };
+<script data-xh>/* ===== 专项练习（错题 / 收藏）：退出后可接着做 ===== */
+const SP_TITLES = { '错题专项练习': 'wrong', '收藏题专项练习': 'fav' };
 function spType(s) { return (s && !s.chapterId && SP_TITLES[s.title]) || ''; }
 function spUnfinished(s) { return !!(s && s.ids && s.ids.length && s.ids.some(id => !(s.done && s.done[id])) && Object.keys(s.done || {}).length > 0); }
 function spSnap(s) {
@@ -9160,8 +9333,6 @@ startWrong = function (bankId, chapter) {
   if ((!picked || picked === currentBankId) && spAsk('wrong', () => __startWrongSp(bankId, chapter))) return;
   return __startWrongSp.apply(this, arguments);
 };
-const __startUncSp = startUnc;
-startUnc = function () { if (spAsk('unc', () => __startUncSp())) return; return __startUncSp.apply(this, arguments); };
 const __startFavSp = startFav;
 startFav = function () { if (spAsk('fav', () => __startFavSp())) return; return __startFavSp.apply(this, arguments); };
 ;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
@@ -9275,7 +9446,7 @@ function regradeQuestion(q) {
 /* 3.6 之前纠过的题：旧记录补做一次重判（每个题库只做一次） */
 function regradeOld() {
   if (!BANK || state.meta.regraded36) return false;
-  Q.filter(q => q.fixed).forEach(q => regradeQuestion(q));
+  allQ().filter(q => q.fixed).forEach(q => regradeQuestion(q));
   state.meta.regraded36 = Date.now();
   Store.schedule();
   return true;
@@ -9295,6 +9466,8 @@ render = function () {
   const same = p === __keepPath && p.split('/')[0] !== 'practice' && p.split('/')[0] !== 'exam';
   const y = window.scrollY;
   if (same) delete __scrollMem[p];
+  refreshScope();
+  if (p.split('/')[0] === 'practice' && (__keepPath || '').split('/')[0] !== 'practice') window.scrollTo(0, 0);
   __renderKeep.apply(this, arguments);
   __keepPath = p;
   if (same) window.scrollTo(0, y);
@@ -9393,9 +9566,9 @@ function keepMarks(records) {
   const out = {};
   Object.keys(records || {}).forEach(id => {
     const r = records[id];
-    if (!r || !(r.fav || r.unc || r.note || (r.issues || []).length)) return;
+    if (!r || !(r.fav || r.ex || r.note || (r.issues || []).length)) return;
     const n = blankRec();
-    ['fav', 'favAt', 'unc', 'uncAt', 'uncN', 'note', 'noteAt', 'issues'].forEach(k => { if (r[k] !== undefined) n[k] = r[k]; });
+    ['fav', 'favAt', 'ex', 'exAt', 'note', 'noteAt', 'issues'].forEach(k => { if (r[k] !== undefined) n[k] = r[k]; });
     out[id] = n;
   });
   return out;
@@ -9431,7 +9604,7 @@ document.addEventListener('click', function (e) {
   const a = el.dataset.action;
   if (a === 'export-pack') exportPack();
   else if (a === 'load-pack') { const p = embeddedPack(); if (p) askPack(p); }
-  else if (a === 'wipe-records') confirmAction('清除所有做题记录？', '全部 ' + Store.index.length + ' 个题库的作答、错题本、掌握度、练习进度、考试记录和学习日历会被清掉。清除前会自动留一份本地恢复点。题库、纠错、收藏、不确定和笔记保留。建议先导出整包备份。', '全部清除', () => wipeAllRecords(), true);
+  else if (a === 'wipe-records') confirmAction('清除所有做题记录？', '全部 ' + Store.index.length + ' 个题库的作答、错题本、掌握度、练习进度、考试记录和学习日历会被清掉。清除前会自动留一份本地恢复点。题库、纠错、收藏、移出范围和笔记保留。建议先导出整包备份。', '全部清除', () => wipeAllRecords(), true);
 });
 ;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
 </script>
@@ -9588,9 +9761,12 @@ document.addEventListener('click', function (e) {
 
 let LEC = { loaded: false, packs: [], marks: {} };
 let lecFilter = 'all';
+let lecScope = '';
+const lecOpen = new Set();   // 目录里展开着的章节
 let lecSearch = '';
 let lecDupPick = null;
 let lecJump = '';
+let lecAnchor = '';   // 从目录点某一节进来时要跳到的标题
 
 async function loadLectures() {
   if (LEC.loaded) return LEC.packs;
@@ -9867,52 +10043,90 @@ function lecFindByTitle(title) {
 function lecTagHtml(st) {
   return st ? '<em class="lec-tag ' + st + '">' + (st === 'done' ? '学过' : '待复习') + '</em>' : '';
 }
+function lecPlainTitle(t) {
+  return t.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/==|\*\*|`/g, '');
+}
 function lecRowHtml(pack, lec) {
-  return '<button class="row" data-action="open-lecture" data-pack="' + pack.id + '" data-title="' + esc(lec.title) + '">' +
-    '<span class="thumb">' + icon('book', 16) + '</span>' +
+  const secs = lecToc(lec.content).map((t, i) => ({ i, t: lecPlainTitle(t) })).filter(x => x.t !== '相关笔记');
+  const open = lecOpen.has(pack.id + '\n\n' + lec.title);
+  return '<div class="lec-art' + (open ? ' open' : '') + '"><div class="lec-art-row">' +
+    '<button class="row lec-item" data-action="open-lecture" data-pack="' + pack.id + '" data-title="' + esc(lec.title) + '">' +
     '<span class="grow"><b>' + esc(lec.title) + '</b>' + lecTagHtml(lecStatus(pack, lec)) +
-    '<span class="sub">' + esc(lec.group) + ' · 约 ' + Math.max(1, Math.round(lec.content.length / 100) / 10) + ' 千字</span></span>' +
-    '<span class="chev">' + icon('arrow', 16) + '</span></button>';
+    '<span class="sub">约 ' + Math.max(1, Math.round(lec.content.length / 100) / 10) + ' 千字' + (secs.length ? ' · ' + secs.length + ' 节' : '') + '</span></span></button>' +
+    (secs.length ? '<button type="button" class="lec-more" data-action="lec-secs" data-pack="' + pack.id + '" data-title="' + esc(lec.title) + '" aria-expanded="' + open + '" aria-label="展开小节">' + icon('arrow', 16) + '</button>' : '') +
+    '</div><div class="lec-secs">' + secs.map(x => '<button type="button" class="lec-sec" data-action="lec-sec" data-pack="' + pack.id + '" data-title="' + esc(lec.title) + '" data-h="' + x.i + '">' + esc(x.t) + '</button>').join('') + '</div></div>';
+}
+function lecScopePack(arg) {
+  if (LEC.packs.length === 1) return LEC.packs[0];
+  return LEC.packs.find(p => p.id === arg) || null;
+}
+function lecGroups(pack) {
+  const map = new Map();
+  for (const lec of pack.lectures) {
+    const g = lec.group || '未分章节';
+    if (!map.has(g)) map.set(g, []);
+    map.get(g).push(lec);
+  }
+  return Array.from(map, ([name, list]) => ({ name, list }));
+}
+function lecCount(pack, list, st) { return list.filter(lec => lecStatus(pack, lec) === st).length; }
+/* 第一层：科目卡片 */
+function lecCardHtml(pack) {
+  const total = pack.lectures.length, done = lecCount(pack, pack.lectures, 'done');
+  return '<div class="bank-card"><div class="bank-top"><span class="bank-ic">' + esc((pack.subject || pack.name || '讲').slice(0, 1)) + '</span>' +
+    '<div class="grow"><div class="bank-name">' + esc(pack.name) + '</div>' +
+    '<div class="bank-sub">' + esc(pack.subject || '未填写科目') + ' · ' + lecGroups(pack).length + ' 章 · ' + total + ' 篇</div></div></div>' +
+    '<div class="bar-line" style="margin:0"><span class="small muted">已学</span><span class="small muted"><b>' + done + '</b> / ' + total + '</span></div>' + progressBar(pct(done, total)) +
+    '<div class="bank-actions">' +
+    '<button class="btn primary sm" data-action="lec-open-pack" data-id="' + pack.id + '">进入目录</button>' +
+    '<button class="btn study-btn sm" data-action="lec-open-pack" data-id="' + pack.id + '" data-filter="review">待复习 ' + lecCount(pack, pack.lectures, 'review') + '</button>' +
+    '<button class="btn soft sm" data-action="export-lecture" data-id="' + pack.id + '">导出</button>' +
+    '<button class="btn ghost sm" data-action="delete-lecture" data-id="' + pack.id + '">删除</button>' +
+    '</div></div>';
+}
+/* 第二层：章节目录，点章节展开篇目 */
+function lecDirHtml(pack) {
+  const all = pack.lectures;
+  const filters = [['all', '全部', all.length], ['none', '未学', lecCount(pack, all, '')], ['review', '待复习', lecCount(pack, all, 'review')], ['done', '学过', lecCount(pack, all, 'done')]];
+  let html = '<div class="seg lec-filter">' + filters.map(([id, label, n]) => '<button type="button" data-action="lec-filter" data-id="' + id + '" class="' + (lecFilter === id ? 'on' : '') + '">' + label + ' ' + n + '</button>').join('') + '</div>';
+  const groups = lecGroups(pack);
+  let rows = '';
+  groups.forEach((g, i) => {
+    const list = lecFilter === 'all' ? g.list : g.list.filter(lec => lecStatus(pack, lec) === (lecFilter === 'none' ? '' : lecFilter));
+    if (!list.length) return;
+    const done = lecCount(pack, g.list, 'done'), review = lecCount(pack, g.list, 'review');
+    const open = lecFilter !== 'all' || groups.length === 1 || lecOpen.has(pack.id + '\n' + g.name);
+    const state_ = done === g.list.length ? ['green', '已学完'] : (done || review) ? ['blue', '进行中'] : ['', '未开始'];
+    rows += '<div class="lec-chap' + (open ? ' open' : '') + '">' +
+      '<button type="button" class="row chapter-row" data-action="lec-chap" data-pack="' + pack.id + '" data-g="' + esc(g.name) + '" aria-expanded="' + open + '">' +
+      '<span class="thumb">' + String(i + 1).padStart(2, '0') + '</span><span class="grow"><b>' + esc(g.name) + '</b>' +
+      '<span class="sub">' + g.list.length + ' 篇 · 已学 ' + done + (review ? ' · 待复习 ' + review : '') + '</span>' + progressBar(pct(done, g.list.length)) + '</span>' +
+      '<span class="chip ' + state_[0] + '">' + state_[1] + '</span></button>' +
+      '<div class="lec-sub">' + list.map(lec => lecRowHtml(pack, lec)).join('') + '</div></div>';
+  });
+  html += '<div class="section"><div class="section-head"><h3>章节目录</h3><span class="small muted">篇 → 章 → 节</span></div>' +
+    (rows ? '<div class="list">' + rows + '</div>' : '<div class="empty"><b>这个分类下还没有讲义</b></div>') + '</div>';
+  if (LEC.packs.length === 1) {
+    html += '<div class="btn-row" style="margin-top:14px;justify-content:center">' +
+      '<button class="btn ghost sm" data-action="export-lecture" data-id="' + pack.id + '">导出讲义包</button>' +
+      '<button class="btn ghost sm" data-action="delete-lecture" data-id="' + pack.id + '">删除讲义包</button></div>';
+  }
+  return html;
 }
 function lecListHtml() {
   if (!LEC.packs.length) {
     return emptyState('book', '还没有讲义', '导入讲义包 JSON 后，就能在这里按章节看讲义。',
       '<div class="btn-row"><button class="btn primary" data-action="import-lecture">导入讲义</button></div>');
   }
-  const count = { all: 0, '': 0, review: 0, done: 0 };
-  for (const pack of LEC.packs) for (const lec of pack.lectures) { count.all++; count[lecStatus(pack, lec)]++; }
-  const match = (pack, lec) => lecFilter === 'all' || lecStatus(pack, lec) === (lecFilter === 'none' ? '' : lecFilter);
-  let html = '<div class="seg lec-filter">' + [['all', '全部', count.all], ['none', '未学', count['']], ['review', '待复习', count.review], ['done', '学过', count.done]]
-    .map(([id, label, n]) => '<button type="button" data-action="lec-filter" data-id="' + id + '" class="' + (lecFilter === id ? 'on' : '') + '">' + label + ' ' + n + '</button>').join('') + '</div>';
-  let shown = 0;
-  for (const pack of LEC.packs) {
-    const list = pack.lectures.filter(lec => match(pack, lec));
-    const done = pack.lectures.filter(lec => lecStatus(pack, lec) === 'done').length;
-    shown += list.length;
-    html += '<div class="section"><div class="section-head"><h3>' + esc(pack.name) + '</h3>' +
-      '<span class="lec-pack-ops"><button class="btn ghost sm" data-action="export-lecture" data-id="' + pack.id + '">导出</button>' +
-      '<button class="btn ghost sm" data-action="delete-lecture" data-id="' + pack.id + '">删除</button></span></div>' +
-      '<div class="desc" style="margin:-4px 0 8px">' + esc(pack.subject || '') + ' · 已学 ' + done + '/' + pack.lectures.length + ' 篇</div>';
-    let lastGroup = null;
-    for (const lec of list) {
-      if (lec.group !== lastGroup) {
-        if (lastGroup !== null) html += '</div>';
-        html += '<div class="lec-group">' + esc(lec.group) + '</div><div class="list">';
-        lastGroup = lec.group;
-      }
-      html += lecRowHtml(pack, lec);
-    }
-    if (lastGroup !== null) html += '</div>';
-    html += '</div>';
-  }
-  if (!shown) html += '<div class="empty"><b>这个分类下还没有讲义</b></div>';
-  return html;
+  const pack = lecScopePack(lecScope);
+  return pack ? lecDirHtml(pack) : '<div class="stack bank-list">' + LEC.packs.map(lecCardHtml).join('') + '</div>';
 }
 function lecSearchHtml(term) {
   const q = term.trim().toLowerCase();
   if (!q) return lecListHtml();
   const hits = [];
-  for (const pack of LEC.packs) {
+  const scoped = lecScopePack(lecScope);
+  for (const pack of scoped ? [scoped] : LEC.packs) {
     for (const lec of pack.lectures) {
       const inTitle = (lec.title + ' ' + (lec.aliases || []).join(' ')).toLowerCase().includes(q);
       const body = lecPlain(lec.content);
@@ -9942,18 +10156,33 @@ function lecSearchHtml(term) {
       (h.snippet ? '<span class="sub lec-snippet">' + mark(h.snippet) + '</span>' : '') +
       '</span><span class="chev">' + icon('arrow', 16) + '</span></button>').join('') + '</div>';
 }
-function viewLectures() {
+function viewLectures(arg) {
   if (!LEC.loaded) {
     loadLectures().then(() => { if (state.route && state.route.name === 'lectures') render(); });
     return '<div class="empty"><b>讲义加载中…</b></div>';
   }
+  const pack = lecScopePack(arg);
+  const scope = pack ? pack.id : '';
+  if (scope !== lecScope) { lecScope = scope; lecSearch = ''; lecFilter = 'all'; }
   const total = LEC.packs.reduce((n, p) => n + p.lectures.length, 0);
-  return '<div class="page-head"><div><h2>讲义</h2><div class="desc">' +
-    (LEC.packs.length ? LEC.packs.length + ' 个讲义包 · 共 ' + total + ' 篇 · 只保存在本浏览器' : '导入讲义包后按章节阅读') +
-    '</div></div><button class="btn primary sm" data-action="import-lecture">导入讲义</button></div>' +
-    '<div class="search-box" style="margin-bottom:12px"><span class="ic">' + icon('search', 16) + '</span>' +
-    '<input id="lec-search" type="search" placeholder="搜讲义全文，如：气流受限" value="' + esc(lecSearch) + '"></div>' +
-    '<div id="lec-body">' + lecSearchHtml(lecSearch) + '</div>';
+  const single = LEC.packs.length === 1;
+  let title = '我的讲义';
+  let desc = LEC.packs.length ? LEC.packs.length + ' 个讲义 · 共 ' + total + ' 篇 · 选择后进入章节目录' : '导入讲义包后按章节阅读';
+  if (pack) {
+    title = esc(pack.name);
+    desc = esc(pack.subject || '') + ' · ' + lecGroups(pack).length + ' 章 · ' + pack.lectures.length + ' 篇';
+  }
+  let html = '<div class="page-head"><div><h2>' + title + '</h2><div class="desc">' + desc + '</div></div>' +
+    (!pack || single ? '<button class="btn primary sm" data-action="import-lecture">导入讲义</button>' : '') + '</div>';
+  if (pack) {
+    const done = lecCount(pack, pack.lectures, 'done');
+    html += '<div class="card tight" style="margin-bottom:12px"><div class="bar-line" style="margin:0 0 5px"><span>学习进度</span><span><b>' + done + '</b> / ' + pack.lectures.length + ' 篇</span></div>' + progressBar(pct(done, pack.lectures.length)) + '</div>';
+  }
+  if (LEC.packs.length) {
+    html += '<div class="search-box" style="margin-bottom:12px"><span class="ic">' + icon('search', 16) + '</span>' +
+      '<input id="lec-search" type="search" placeholder="' + (pack && !single ? '只搜这一科的讲义' : '搜讲义全文，如：气流受限') + '" value="' + esc(lecSearch) + '"></div>';
+  }
+  return html + '<div id="lec-body">' + lecSearchHtml(lecSearch) + '</div>';
 }
 function viewLecture(packId, title) {
   if (!LEC.loaded) {
@@ -9966,6 +10195,7 @@ function viewLecture(packId, title) {
       '<div class="btn-row"><button class="btn primary" data-action="nav" data-to="lectures">去讲义库</button></div>');
   }
   const { pack, lec, idx } = found;
+  lecOpen.add(pack.id + '\n' + (lec.group || '未分章节'));
   const toc = lecToc(lec.content);
   const prev = pack.lectures[idx - 1], next = pack.lectures[idx + 1];
   const st = lecStatus(pack, lec);
@@ -10010,18 +10240,26 @@ const __customLec = renderCustom;
 renderCustom = function (r) {
   if (r.name !== 'lectures' && r.name !== 'lecture') return __customLec.apply(this, arguments);
   let view, title;
-  if (r.name === 'lectures') { view = viewLectures(); title = '讲义'; }
+  if (r.name === 'lectures') {
+    view = viewLectures(r.arg);
+    const p = LEC.loaded ? lecScopePack(r.arg) : null;
+    title = p ? p.name : '讲义';
+  }
   else {
     const parts = r.arg.split('~');
     const t = decodeURIComponent(parts[1] || '');
     view = viewLecture(parts[0] || '', t);
     title = t || '讲义';
   }
-  renderShell(view, title, { nav: 'library', back: r.name === 'lecture', wide: true });
+  renderShell(view, title, { nav: 'library', back: r.name === 'lecture' || (!!r.arg && LEC.packs.length > 1), wide: true });
   window.scrollTo(0, 0);
   if (r.name === 'lecture') {
     lecClozeRefresh();
     if (lecJump && LEC.loaded) { const term = lecJump; lecJump = ''; lecGoKeyword(term); lecClozeRefresh(); }
+    if (lecAnchor !== '' && LEC.loaded) {
+      const id = 'lec-h-' + lecAnchor; lecAnchor = '';
+      setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ block: 'start' }); }, 30);
+    }
   }
   return true;
 };
@@ -10029,8 +10267,10 @@ renderCustom = function (r) {
 const __renderLib = render;
 render = function () {
   __renderLib.apply(this, arguments);
-  const name = parseHash().name;
+  let name = parseHash().name;
+  if (name === 'chapters' && Store.index.length <= 1) name = 'library';   // 只有一个题库时没有上一级，直接在本页给切换
   if (name !== 'library' && name !== 'lectures') return;
+  if (name === 'lectures' && parseHash().arg && LEC.packs.length > 1) return;   // 进了某一科的目录就不再显示切换
   if (state.settings.libTab !== name) { state.settings.libTab = name; saveState(); }
   const view = document.getElementById('view');
   if (view && !view.querySelector('.lib-seg')) {
@@ -10053,7 +10293,24 @@ document.addEventListener('click', function (e) {
   if (!el) return;
   const a = el.dataset.action;
   if (a === 'nav-lib') go(state.settings.libTab === 'lectures' ? 'lectures' : 'library');
-  else if (a === 'lib-tab') go(el.dataset.tab);
+  else if (a === 'lib-tab') go(el.dataset.tab, true);
+  else if (a === 'lec-open-pack') {
+    lecScope = el.dataset.id; lecSearch = ''; lecFilter = el.dataset.filter || 'all';
+    go('lectures/' + el.dataset.id);
+  }
+  else if (a === 'lec-chap') {
+    const key = el.dataset.pack + '\n' + el.dataset.g;
+    const open = el.closest('.lec-chap').classList.toggle('open');
+    el.setAttribute('aria-expanded', open);
+    if (open) lecOpen.add(key); else lecOpen.delete(key);
+  }
+  else if (a === 'lec-secs') {
+    const key = el.dataset.pack + '\n\n' + el.dataset.title;
+    const open = el.closest('.lec-art').classList.toggle('open');
+    el.setAttribute('aria-expanded', open);
+    if (open) lecOpen.add(key); else lecOpen.delete(key);
+  }
+  else if (a === 'lec-sec') { lecAnchor = el.dataset.h; go('lecture/' + el.dataset.pack + '~' + encodeURIComponent(el.dataset.title || '')); }
   else if (a === 'lec-filter') { lecFilter = el.dataset.id; const box = document.getElementById('lec-body'); if (box) box.innerHTML = lecSearchHtml(lecSearch); }
   else if (a === 'lec-cloze') {
     if (el.getAttribute('aria-disabled') === 'true') { toast('这篇没有高亮重点，没法挖空', 2400); return; }
@@ -10080,7 +10337,7 @@ document.addEventListener('click', function (e) {
     toast(next === 'done' ? '已标记学过' : next === 'review' ? '已加入待复习' : '已取消标记', 1400);
   }
   else if (a === 'import-lecture') pickFiles(true, files => importLectureFiles(files));
-  else if (a === 'open-lecture') { lecJump = el.dataset.q || ''; go('lecture/' + el.dataset.pack + '~' + encodeURIComponent(el.dataset.title || '')); }
+  else if (a === 'open-lecture') { lecJump = el.dataset.q || ''; go('lecture/' + el.dataset.pack + '~' + encodeURIComponent(el.dataset.title || ''), !!(state.route && state.route.name === 'lecture')); }
   else if (a === 'lec-link') {
     const hit = lecFindByTitle(el.dataset.title || '');
     if (hit) go('lecture/' + hit.pack.id + '~' + encodeURIComponent(hit.lec.title));
