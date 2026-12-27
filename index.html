@@ -3061,7 +3061,7 @@ window.XH_PACK = (document.getElementById('xh-pack') || {}).textContent || '';
 
 /* 多题库版：BANK 由启动流程按需装载，页面本身不内置题库 */
 let BANK = null;
-const APP = { schema: 4, name: '悬壶', version: '3.8.1', format: 'xuanhu-bank' };
+const APP = { schema: 4, name: '悬壶', version: '3.8.2', format: 'xuanhu-bank' };
 
 /* 品牌艺术字：字形取自开源毛笔字体 Ma Shan Zheng（SIL OFL 1.1），已转为矢量路径，离线可用 */
 const BRAND_WORD = 'M273 -130Q286 -139 295 -122Q303 -110 303 -104Q303 -97 308 -87Q317 -75 312 -44Q307 -13 294 7Q275 38 269 44Q263 51 258 51Q246 51 236 31Q226 11 226 -15Q226 -25 234 -50Q241 -75 250 -93Q265 -125 273 -130ZM609 -137Q611 -141 616 -141Q624 -141 641 -134Q658 -126 663 -121Q671 -111 689 -98Q707 -85 714 -84Q724 -81 746 -60Q769 -39 775 -26Q780 -15 784 16Q788 46 785 56Q782 66 772 71Q761 76 745 84Q720 101 638 105Q595 108 562 100Q437 66 393 -27Q376 -59 377 -74Q377 -94 383 -94Q389 -95 407 -78Q426 -57 441 -46Q456 -35 463 -29Q481 -12 546 3Q570 9 583 10Q596 10 628 6Q658 2 668 0Q678 -2 681 -7Q685 -13 684 -17Q682 -21 672 -33Q659 -51 646 -74Q634 -97 630 -99Q625 -102 616 -118Q606 -134 609 -137ZM453 -192Q472 -204 522 -184Q555 -172 555 -168Q555 -164 566 -167Q578 -169 578 -161Q578 -154 569 -130Q557 -102 540 -88Q522 -74 508 -82Q499 -86 484 -102Q468 -118 458 -130Q447 -147 447 -168Q447 -189 453 -192ZM703 -214Q705 -221 708 -222Q712 -223 727 -222Q762 -218 819 -191Q838 -182 842 -173Q847 -164 844 -143Q841 -129 824 -115Q807 -101 800 -101Q786 -101 750 -137Q733 -155 715 -167Q700 -177 698 -186Q695 -196 703 -214ZM424 -808Q465 -817 548 -809Q575 -805 598 -794Q620 -783 626 -770Q633 -754 615 -631Q613 -611 613 -543V-475L634 -474Q665 -472 727 -478Q789 -483 796 -487Q805 -493 826 -496Q847 -499 850 -494Q853 -490 870 -478Q890 -464 897 -454Q904 -445 903 -432Q903 -416 898 -406Q892 -395 884 -396Q860 -399 740 -402Q619 -406 609 -404Q583 -397 615 -377Q618 -375 623 -372Q647 -359 649 -354Q651 -349 656 -349Q660 -349 680 -331Q693 -318 696 -313Q698 -308 698 -292Q698 -265 686 -248Q674 -232 657 -235Q644 -238 636 -244Q628 -250 609 -274Q586 -301 582 -301Q570 -301 505 -240Q483 -220 458 -208Q434 -196 389 -184Q337 -173 329 -176Q310 -184 305 -245L302 -271L321 -291Q341 -311 348 -322L372 -350Q394 -377 377 -376Q367 -376 333 -367Q259 -345 228 -331Q196 -317 185 -301Q175 -286 163 -281Q151 -276 141 -283Q131 -288 118 -291Q109 -292 106 -296Q102 -299 100 -311Q96 -324 98 -330Q100 -336 112 -350Q124 -365 157 -376Q190 -388 273 -407Q336 -422 343 -426Q350 -430 350 -446Q350 -463 352 -577Q353 -718 367 -721Q373 -722 388 -699Q395 -690 388 -675Q382 -660 384 -658Q385 -656 404 -665Q423 -674 450 -682Q477 -689 488 -689Q498 -689 506 -678Q515 -667 515 -653Q515 -637 506 -631Q497 -625 470 -624Q440 -623 426 -616Q412 -608 398 -606Q388 -604 386 -601Q384 -598 383 -584Q382 -565 384 -565Q386 -565 422 -575Q493 -596 509 -580Q516 -573 518 -554Q519 -534 512 -529Q506 -524 481 -525Q456 -525 423 -518L389 -511L391 -476Q394 -440 395 -439Q398 -436 456 -448Q515 -461 519 -464Q524 -470 530 -608Q535 -746 530 -751Q526 -755 487 -756Q461 -757 450 -756Q439 -755 423 -748Q398 -737 390 -740Q384 -742 378 -756Q373 -771 375 -781Q376 -787 391 -795Q406 -803 424 -808ZM549 -388Q549 -395 546 -397Q544 -399 536 -399Q524 -400 514 -397Q505 -394 490 -393Q479 -393 474 -388Q469 -384 455 -365Q422 -314 400 -291Q389 -281 391 -278Q396 -274 458 -290Q521 -307 541 -316Q551 -322 554 -325Q557 -328 556 -334Q553 -343 550 -348Q547 -351 546 -358Q544 -365 544 -371Q545 -377 547 -377Q551 -377 549 -388ZM1563 -348Q1566 -352 1574 -352Q1582 -352 1596 -342Q1610 -331 1610 -326Q1610 -321 1620 -301Q1627 -287 1628 -280Q1629 -273 1625 -246Q1621 -210 1615 -188Q1612 -176 1611 -170Q1610 -165 1610 -161Q1610 -157 1611 -156Q1612 -156 1614 -156Q1620 -156 1641 -187Q1662 -218 1675 -233Q1684 -244 1688 -245Q1692 -246 1702 -243Q1742 -228 1743 -214Q1746 -173 1714 -156Q1700 -149 1674 -122Q1648 -95 1625 -80Q1611 -69 1606 -63Q1601 -57 1598 -44Q1593 -25 1595 -20Q1597 -17 1638 -14Q1678 -11 1719 -11Q1758 -10 1760 -6Q1763 -1 1775 2Q1790 6 1794 12Q1798 17 1798 37Q1798 53 1796 59Q1793 65 1785 73Q1777 81 1772 82Q1768 84 1757 82Q1741 80 1730 74Q1720 69 1690 62Q1662 55 1583 54Q1504 53 1477 60Q1455 64 1424 70Q1403 75 1378 84Q1352 94 1342 102Q1336 107 1322 105Q1309 103 1306 96Q1304 90 1296 81Q1280 64 1291 41Q1297 30 1310 26Q1323 21 1373 9L1411 0L1412 -37Q1413 -72 1411 -72Q1409 -72 1401 -64Q1396 -57 1392 -56Q1388 -56 1372 -61Q1356 -67 1351 -71Q1346 -75 1338 -93Q1329 -109 1328 -116Q1327 -123 1330 -135Q1333 -153 1340 -160Q1346 -167 1355 -164Q1408 -145 1410 -163Q1411 -169 1412 -206Q1412 -242 1416 -256Q1419 -270 1418 -283Q1418 -296 1422 -296Q1425 -296 1430 -307Q1436 -322 1462 -303Q1473 -296 1476 -288Q1478 -280 1474 -263Q1471 -246 1472 -128L1473 -11L1490 -12Q1507 -13 1515 -15Q1529 -18 1518 -22Q1514 -24 1505 -24Q1490 -24 1490 -28Q1490 -31 1512 -53L1534 -74L1540 -132Q1545 -190 1549 -244Q1557 -338 1563 -348ZM1356 -383Q1404 -399 1448 -406Q1491 -412 1498 -414Q1504 -416 1549 -416Q1630 -417 1721 -402Q1760 -395 1776 -396Q1791 -396 1800 -389Q1806 -382 1822 -373Q1839 -364 1843 -364Q1847 -364 1856 -353Q1866 -342 1863 -326Q1858 -292 1836 -281Q1815 -270 1792 -289Q1768 -308 1712 -281Q1650 -250 1678 -277Q1682 -283 1690 -288Q1734 -326 1732 -334Q1731 -343 1700 -350Q1670 -356 1592 -365Q1526 -371 1443 -358Q1360 -346 1323 -323Q1302 -311 1296 -296Q1289 -282 1287 -244Q1285 -207 1280 -202Q1275 -197 1270 -188Q1265 -180 1253 -174Q1246 -170 1244 -170Q1241 -170 1236 -177Q1231 -186 1223 -204Q1215 -221 1217 -246Q1219 -270 1229 -284Q1237 -296 1237 -298Q1237 -301 1256 -324Q1274 -348 1274 -351Q1274 -354 1280 -360Q1285 -367 1290 -371Q1296 -375 1297 -372Q1299 -367 1308 -368Q1317 -370 1356 -383ZM1502 -800Q1517 -820 1517 -808Q1517 -805 1523 -804Q1529 -803 1536 -804Q1542 -805 1545 -809Q1549 -813 1550 -808Q1550 -802 1549 -799Q1549 -797 1550 -797Q1552 -797 1554 -798Q1559 -801 1567 -797Q1575 -793 1577 -785Q1582 -776 1590 -776Q1599 -776 1606 -772Q1607 -769 1600 -768Q1593 -768 1591 -765Q1589 -762 1589 -751Q1589 -735 1596 -726Q1602 -717 1596 -702Q1586 -679 1591 -674Q1596 -669 1630 -665Q1670 -661 1678 -652Q1683 -646 1683 -640Q1683 -633 1677 -615Q1669 -596 1633 -612Q1622 -616 1609 -618Q1596 -621 1586 -620Q1577 -618 1577 -613Q1577 -607 1572 -594Q1566 -582 1562 -562L1558 -544H1573Q1587 -544 1604 -538Q1617 -532 1620 -529Q1622 -526 1622 -513Q1622 -501 1616 -485Q1610 -469 1606 -467Q1603 -467 1558 -466Q1487 -464 1465 -446Q1458 -438 1440 -443Q1423 -448 1412 -461Q1404 -472 1402 -478Q1401 -483 1406 -493Q1412 -506 1458 -525Q1469 -530 1473 -539Q1477 -548 1480 -585L1482 -613L1467 -610Q1451 -607 1433 -597Q1399 -581 1383 -597Q1352 -627 1431 -647Q1433 -648 1434 -648Q1472 -656 1479 -659Q1491 -662 1480 -732Q1477 -755 1474 -761Q1472 -767 1465 -768L1460 -771Q1461 -771 1468 -773Q1474 -774 1477 -776Q1480 -778 1479 -780Q1477 -784 1484 -786Q1491 -788 1502 -800Z';
@@ -3324,7 +3324,7 @@ document.addEventListener('click', function (e) {
 });
 
 /* ---------- 状态 ---------- */
-const DEFAULT_SETTINGS = { chNav: true, practiceStyle: 'single', tipPracticeSeen: false, theme: 'light', fontSize: 16, lineHeight: 1.75, optionGap: 10, density: 'comfort', autoExplain: true, autoNext: false, showSheet: true, guideSeen: false, practiceMode: 'normal', shortcutPos: 'dock', flowDialog: false, finPopup: true, expMode: 'auto', multiWarn: true, showModeRow: false, showTools: true, showTags: false, backupSnoozeUntil: 0 };
+const DEFAULT_SETTINGS = { swipeNav: true, chNav: true, practiceStyle: 'single', tipPracticeSeen: false, theme: 'light', fontSize: 16, lineHeight: 1.75, optionGap: 10, density: 'comfort', autoExplain: true, autoNext: false, showSheet: true, guideSeen: false, practiceMode: 'normal', shortcutPos: 'dock', flowDialog: false, finPopup: true, expMode: 'auto', multiWarn: true, showModeRow: false, showTools: true, showTags: false, backupSnoozeUntil: 0 };
 const flowOpt = k => { const v = (state.settings || {})[k]; return v === undefined ? DEFAULT_SETTINGS[k] : v; };
 const DEFAULT_PLAN = { dailyQ: 30, dailyR: 20, weekly: 150, course: '', chapter: '', chapters: [], updatedAt: 0 };
 
@@ -5182,6 +5182,7 @@ function viewSettings() {
       '<label class="switch-row"><span>答对后自动进入下一题</span><input type="checkbox" id="set-autonext" ' + (s.autoNext ? 'checked' : '') + '></label>' +
       sw('multiWarn', '多选题只选一项时提醒') +
       sw('finPopup', '做完最后一题时弹出小结') +
+      sw('swipeNav', '左右滑动切换题目（逐题作答）') +
       '<div class="field"><span>答题后的解析</span><div class="seg" style="width:100%">' +
         [['auto', '自动显示'], ['wrong', '仅答错时'], ['tap', '手动查看']].map(([k, t]) => '<button class="' + (flowOpt('expMode') === k ? 'on' : '') + '" data-action="set-exp" data-v="' + k + '">' + t + '</button>').join('') + '</div></div>' +
       '</div></div>' +
@@ -6466,7 +6467,7 @@ function bindPracticeGestures() {
   const ignore = t => !!(t && t.closest && t.closest('input, textarea, select, button, a, .num-grid'));
   let sx = 0, sy = 0, active = false, mouse = false;
   main.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1 || ignore(e.target)) return;
+    if (e.touches.length !== 1 || ignore(e.target) && !e.target.closest('.opt')) return;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; active = true; mouse = false;
   }, { passive: true });
   main.addEventListener('touchend', e => {
@@ -6487,6 +6488,7 @@ function handleSwipe(dx, dy) {
   if (Math.abs(dx) <= 60 || Math.abs(dx) <= 1.5 * Math.abs(dy)) return;
   if (document.querySelector('dialog[open]')) return;
   const s = state.session; if (!s) return;
+  if (!flowOpt('swipeNav') || listStyleOn(s)) return;
   if (dx < 0) {
     if (s.idx >= s.ids.length - 1) { toast('已是最后一题', 1200); bounce('right'); return; }
     nextQ();
@@ -6903,9 +6905,7 @@ function updateItems() {
     '「不确定」换成「移出范围」：不考的题以后不再出现，可在「练习 → 已移出的题」恢复',
     '章节的选择题做完就算完成；有简答题的章节会标出来',
     '修复几处乱跳：重做本题后旧答案又出现、自动下一题连跳、换题后页面停在半中间',
-    '「我的」里新增反馈邮箱和声明',
-    '3.8.0：进入题库后可返回选题库 / 讲义界面，修复讲义和系统返回键',
-    '3.8.0：章节目录分级，题库按 篇 → 章，讲义按 篇 → 章 → 节'
+    '「我的」里新增反馈邮箱和声明'
   ];
 }
 
@@ -8773,6 +8773,48 @@ document.addEventListener('click', function (e) {
     '<path d="M44 21c-1-4-3-7-6-9 4 0 7 2 9 5 2-2 4.5-4 7-4-2 3-2 6 0 9-3-1-7-2-10-1z" fill="currentColor" opacity=".85"/>' +
     '</svg>';
 
+  /* ---------- 台词库 ---------- */
+  const GREETS = ['今天也要好好学习哦！', '你来啦，大肥鱼等你好久了', '先做一题，就算开张啦', '慢慢来，记住一个是一个', '今天的知识点也很新鲜', '摸鱼归摸鱼，题也要做哦',
+    '学一点是一点，鱼帮你记着', '错题不可怕，它在划重点', '喝口水，我们开始吧', '今天想攻下哪一章？', '坐好啦，陪你再啃一章', '昨天忘掉的，今天捞回来',
+    '不用着急，一口一口吃', '未来的医生，上班打卡啦', '听诊器戴好，出发！', '吐个泡泡给你加油', '有准备的人，考试不慌', '开始复习，就赢了一半',
+    '累了就歇会儿，我帮你看着', '今天的你也很靠谱', '背不下来？多见几次就熟了', '游一小会儿，进步一大截', '把不会的变会，就是赚到', '早点学完，早点睡'];
+  const OKS = ['答对啦，真棒！', '漂亮，这题拿下！', '稳！大肥鱼点头了', '一击即中', '手感来了', '这波可以', '记得真牢', '不愧是你', '又进一分', '尾鳍给你鼓掌', '满分操作', '就是它！', '思路很清楚嘛', '拿捏住了', '好耶，继续！', '鱼都看呆了'];
+  const BADS = ['没关系，再复习一下就好啦！', '别灰心，这题记下啦', '现在错，考场上就稳了', '差一点点，看看解析', '今天错一次，考试少错一次', '这题有点坏，再看它一眼', '没事，鱼也有呛水的时候', '记住了就不亏', '错题是送上门的重点', '先别走，解析里有宝', '下次一定拿下', '抱一下，我们再来', '踩到陷阱了，记个记号', '下次慢一点看题干', '这个坑，我们记住它'];
+  const DONES = ['完成啦，辛苦啦！大肥鱼给你比个尾鳍～', '这一组清空，漂亮收工！', '又啃完一块硬骨头', '今天的你，值得一顿好饭', '打卡成功，鱼为你吐泡泡', '做完啦，起来伸个懒腰', '进度条很满意，我也是', '收工！错题记得回头看', '坚持到最后一题，很厉害', '知识 +1，快乐 +1', '这一波学得扎实', '完美收尾，奖励自己一下', '游完全程，了不起', '今天的任务被你拿下啦', '歇一歇，记忆正在存档'];
+
+  /* 随机一条，不和上一条重复 */
+  function pickIdx(list, last) {
+    let i = Math.floor(Math.random() * (list.length - (last >= 0 ? 1 : 0)));
+    if (last >= 0 && i >= last) i++;
+    return i;
+  }
+  const lastIdx = new Map();
+  function say(list) { const i = pickIdx(list, lastIdx.has(list) ? lastIdx.get(list) : -1); lastIdx.set(list, i); return list[i] + ' 🐳'; }
+
+  /* 首页问候：打开应用（或切回来）时换，距上次换不到 2 小时保持原句 */
+  const KEY_GREET = 'whaleGreetLine';
+  const GREET_GAP = 2 * 3600 * 1000;
+  let greetDue = true, greetNow = null;
+  function greetLine() {
+    if (greetDue || !greetNow) {
+      greetDue = false;
+      let v = greetNow;
+      if (!v) { try { v = JSON.parse(lsGet(KEY_GREET)); } catch (e) { v = null; } }
+      if (!v || !GREETS[v.i] || !(Date.now() - v.t >= 0 && Date.now() - v.t < GREET_GAP)) {
+        v = { i: pickIdx(GREETS, v && GREETS[v.i] ? v.i : -1), t: Date.now() };
+        lsSet(KEY_GREET, JSON.stringify(v));
+      }
+      greetNow = v;
+    }
+    return GREETS[greetNow.i];
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    greetDue = true;
+    const el = document.querySelector('.wg-line');
+    if (el) el.innerHTML = greetLine() + '<i>🐳</i>';
+  });
+
   function ensureArt(hero) {
     if (!hero) return;
     hero.querySelectorAll('.wg-art, .wg-greet').forEach(function (n) { n.remove(); });
@@ -8785,7 +8827,7 @@ document.addEventListener('click', function (e) {
     greet.className = 'wg-greet';
     greet.innerHTML =
       '<span class="wg-ava" role="img" aria-label="大肥鱼形象"></span>' +
-      '<span class="wg-line">今天也要好好学习哦！<i>🐳</i></span>';
+      '<span class="wg-line">' + greetLine() + '<i>🐳</i></span>';
     const cta = hero.querySelector('.cta-row');
     if (cta) hero.insertBefore(greet, cta); else hero.appendChild(greet);
   }
@@ -8832,7 +8874,7 @@ document.addEventListener('click', function (e) {
     if (welcomed || !themeOn() || !fxOn()) return;
     if (typeof state === 'undefined' || !state.route || state.route.name !== 'home') return;
     welcomed = true;
-    setTimeout(() => toast('今天也要好好学习哦！🐳', 2000), 500);
+    setTimeout(() => toast(greetLine() + ' 🐳', 2000), 500);
   }
 
   /* ---------- 答题鼓励 ---------- */
@@ -8846,8 +8888,8 @@ document.addEventListener('click', function (e) {
         const s = state.session;
         if (!s || s.mode === 'exam' || !s.done) return;
         const res = s.done[q.i];
-        if (res === 'ok') setTimeout(() => toast('答对啦，真棒！🐳', 1200), 220);
-        else if (res === 'bad') setTimeout(() => toast('没关系，再复习一下就好啦！', 1400), 220);
+        if (res === 'ok') setTimeout(() => toast(say(OKS), 1200), 220);
+        else if (res === 'bad') setTimeout(() => toast(say(BADS), 1400), 220);
       } catch (e) { /* 互动提示失败不影响答题 */ }
     };
   }
@@ -8863,7 +8905,7 @@ document.addEventListener('click', function (e) {
         if (!body || body.querySelector('.whale-cheer')) return;
         const d = document.createElement('div');
         d.className = 'whale-cheer';
-        d.textContent = '🐳 完成啦，辛苦啦！大肥鱼给你比个尾鳍～';
+        d.textContent = say(DONES);
         body.insertBefore(d, body.firstChild);
       } catch (e) { /* ignore */ }
     };
