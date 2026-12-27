@@ -32,3 +32,7 @@
 有问题或建议，欢迎在 [Issues](https://github.com/uoiaua6n/Xuanhu/issues) 留言。
 
 当前版本：v3.8.0（先行测试版）
+
+## 声明
+
+本项目为个人学习用途的开源项目，非商用、不盈利。项目中使用的图片素材如涉及版权问题，请通过 [Issues](https://github.com/uoiaua6n/Xuanhu/issues) 联系作者，将在核实后第一时间删除或替换。题库、讲义等学习资料不在本仓库分发范围内，请使用者自行确保来源合法。
