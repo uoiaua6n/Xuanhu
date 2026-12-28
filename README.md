@@ -21,6 +21,7 @@
 1. 在 [Releases](https://github.com/uoiaua6n/Xuanhu/releases) 下载最新版 `Xuanhu.html`
 2. 用浏览器打开（建议添加到主屏幕，像 App 一样使用）
 3. 在「资料」页导入题库或讲义 JSON，开始刷题
+4. 没有题库？先导入仓库里的 [`example-bank.json`](example-bank.json) 试一试；想做自己的题库，照着 [FORMAT.md](FORMAT.md) 的格式说明改即可
 
 ## 注意事项
 
