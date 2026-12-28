@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1a22">
@@ -3061,7 +3062,7 @@ window.XH_PACK = (document.getElementById('xh-pack') || {}).textContent || '';
 
 /* 多题库版：BANK 由启动流程按需装载，页面本身不内置题库 */
 let BANK = null;
-const APP = { schema: 4, name: '悬壶', version: '3.8.2', format: 'xuanhu-bank' };
+const APP = { schema: 4, name: '悬壶', version: '3.8.3', format: 'xuanhu-bank' };
 
 /* 品牌艺术字：字形取自开源毛笔字体 Ma Shan Zheng（SIL OFL 1.1），已转为矢量路径，离线可用 */
 const BRAND_WORD = 'M273 -130Q286 -139 295 -122Q303 -110 303 -104Q303 -97 308 -87Q317 -75 312 -44Q307 -13 294 7Q275 38 269 44Q263 51 258 51Q246 51 236 31Q226 11 226 -15Q226 -25 234 -50Q241 -75 250 -93Q265 -125 273 -130ZM609 -137Q611 -141 616 -141Q624 -141 641 -134Q658 -126 663 -121Q671 -111 689 -98Q707 -85 714 -84Q724 -81 746 -60Q769 -39 775 -26Q780 -15 784 16Q788 46 785 56Q782 66 772 71Q761 76 745 84Q720 101 638 105Q595 108 562 100Q437 66 393 -27Q376 -59 377 -74Q377 -94 383 -94Q389 -95 407 -78Q426 -57 441 -46Q456 -35 463 -29Q481 -12 546 3Q570 9 583 10Q596 10 628 6Q658 2 668 0Q678 -2 681 -7Q685 -13 684 -17Q682 -21 672 -33Q659 -51 646 -74Q634 -97 630 -99Q625 -102 616 -118Q606 -134 609 -137ZM453 -192Q472 -204 522 -184Q555 -172 555 -168Q555 -164 566 -167Q578 -169 578 -161Q578 -154 569 -130Q557 -102 540 -88Q522 -74 508 -82Q499 -86 484 -102Q468 -118 458 -130Q447 -147 447 -168Q447 -189 453 -192ZM703 -214Q705 -221 708 -222Q712 -223 727 -222Q762 -218 819 -191Q838 -182 842 -173Q847 -164 844 -143Q841 -129 824 -115Q807 -101 800 -101Q786 -101 750 -137Q733 -155 715 -167Q700 -177 698 -186Q695 -196 703 -214ZM424 -808Q465 -817 548 -809Q575 -805 598 -794Q620 -783 626 -770Q633 -754 615 -631Q613 -611 613 -543V-475L634 -474Q665 -472 727 -478Q789 -483 796 -487Q805 -493 826 -496Q847 -499 850 -494Q853 -490 870 -478Q890 -464 897 -454Q904 -445 903 -432Q903 -416 898 -406Q892 -395 884 -396Q860 -399 740 -402Q619 -406 609 -404Q583 -397 615 -377Q618 -375 623 -372Q647 -359 649 -354Q651 -349 656 -349Q660 -349 680 -331Q693 -318 696 -313Q698 -308 698 -292Q698 -265 686 -248Q674 -232 657 -235Q644 -238 636 -244Q628 -250 609 -274Q586 -301 582 -301Q570 -301 505 -240Q483 -220 458 -208Q434 -196 389 -184Q337 -173 329 -176Q310 -184 305 -245L302 -271L321 -291Q341 -311 348 -322L372 -350Q394 -377 377 -376Q367 -376 333 -367Q259 -345 228 -331Q196 -317 185 -301Q175 -286 163 -281Q151 -276 141 -283Q131 -288 118 -291Q109 -292 106 -296Q102 -299 100 -311Q96 -324 98 -330Q100 -336 112 -350Q124 -365 157 -376Q190 -388 273 -407Q336 -422 343 -426Q350 -430 350 -446Q350 -463 352 -577Q353 -718 367 -721Q373 -722 388 -699Q395 -690 388 -675Q382 -660 384 -658Q385 -656 404 -665Q423 -674 450 -682Q477 -689 488 -689Q498 -689 506 -678Q515 -667 515 -653Q515 -637 506 -631Q497 -625 470 -624Q440 -623 426 -616Q412 -608 398 -606Q388 -604 386 -601Q384 -598 383 -584Q382 -565 384 -565Q386 -565 422 -575Q493 -596 509 -580Q516 -573 518 -554Q519 -534 512 -529Q506 -524 481 -525Q456 -525 423 -518L389 -511L391 -476Q394 -440 395 -439Q398 -436 456 -448Q515 -461 519 -464Q524 -470 530 -608Q535 -746 530 -751Q526 -755 487 -756Q461 -757 450 -756Q439 -755 423 -748Q398 -737 390 -740Q384 -742 378 -756Q373 -771 375 -781Q376 -787 391 -795Q406 -803 424 -808ZM549 -388Q549 -395 546 -397Q544 -399 536 -399Q524 -400 514 -397Q505 -394 490 -393Q479 -393 474 -388Q469 -384 455 -365Q422 -314 400 -291Q389 -281 391 -278Q396 -274 458 -290Q521 -307 541 -316Q551 -322 554 -325Q557 -328 556 -334Q553 -343 550 -348Q547 -351 546 -358Q544 -365 544 -371Q545 -377 547 -377Q551 -377 549 -388ZM1563 -348Q1566 -352 1574 -352Q1582 -352 1596 -342Q1610 -331 1610 -326Q1610 -321 1620 -301Q1627 -287 1628 -280Q1629 -273 1625 -246Q1621 -210 1615 -188Q1612 -176 1611 -170Q1610 -165 1610 -161Q1610 -157 1611 -156Q1612 -156 1614 -156Q1620 -156 1641 -187Q1662 -218 1675 -233Q1684 -244 1688 -245Q1692 -246 1702 -243Q1742 -228 1743 -214Q1746 -173 1714 -156Q1700 -149 1674 -122Q1648 -95 1625 -80Q1611 -69 1606 -63Q1601 -57 1598 -44Q1593 -25 1595 -20Q1597 -17 1638 -14Q1678 -11 1719 -11Q1758 -10 1760 -6Q1763 -1 1775 2Q1790 6 1794 12Q1798 17 1798 37Q1798 53 1796 59Q1793 65 1785 73Q1777 81 1772 82Q1768 84 1757 82Q1741 80 1730 74Q1720 69 1690 62Q1662 55 1583 54Q1504 53 1477 60Q1455 64 1424 70Q1403 75 1378 84Q1352 94 1342 102Q1336 107 1322 105Q1309 103 1306 96Q1304 90 1296 81Q1280 64 1291 41Q1297 30 1310 26Q1323 21 1373 9L1411 0L1412 -37Q1413 -72 1411 -72Q1409 -72 1401 -64Q1396 -57 1392 -56Q1388 -56 1372 -61Q1356 -67 1351 -71Q1346 -75 1338 -93Q1329 -109 1328 -116Q1327 -123 1330 -135Q1333 -153 1340 -160Q1346 -167 1355 -164Q1408 -145 1410 -163Q1411 -169 1412 -206Q1412 -242 1416 -256Q1419 -270 1418 -283Q1418 -296 1422 -296Q1425 -296 1430 -307Q1436 -322 1462 -303Q1473 -296 1476 -288Q1478 -280 1474 -263Q1471 -246 1472 -128L1473 -11L1490 -12Q1507 -13 1515 -15Q1529 -18 1518 -22Q1514 -24 1505 -24Q1490 -24 1490 -28Q1490 -31 1512 -53L1534 -74L1540 -132Q1545 -190 1549 -244Q1557 -338 1563 -348ZM1356 -383Q1404 -399 1448 -406Q1491 -412 1498 -414Q1504 -416 1549 -416Q1630 -417 1721 -402Q1760 -395 1776 -396Q1791 -396 1800 -389Q1806 -382 1822 -373Q1839 -364 1843 -364Q1847 -364 1856 -353Q1866 -342 1863 -326Q1858 -292 1836 -281Q1815 -270 1792 -289Q1768 -308 1712 -281Q1650 -250 1678 -277Q1682 -283 1690 -288Q1734 -326 1732 -334Q1731 -343 1700 -350Q1670 -356 1592 -365Q1526 -371 1443 -358Q1360 -346 1323 -323Q1302 -311 1296 -296Q1289 -282 1287 -244Q1285 -207 1280 -202Q1275 -197 1270 -188Q1265 -180 1253 -174Q1246 -170 1244 -170Q1241 -170 1236 -177Q1231 -186 1223 -204Q1215 -221 1217 -246Q1219 -270 1229 -284Q1237 -296 1237 -298Q1237 -301 1256 -324Q1274 -348 1274 -351Q1274 -354 1280 -360Q1285 -367 1290 -371Q1296 -375 1297 -372Q1299 -367 1308 -368Q1317 -370 1356 -383ZM1502 -800Q1517 -820 1517 -808Q1517 -805 1523 -804Q1529 -803 1536 -804Q1542 -805 1545 -809Q1549 -813 1550 -808Q1550 -802 1549 -799Q1549 -797 1550 -797Q1552 -797 1554 -798Q1559 -801 1567 -797Q1575 -793 1577 -785Q1582 -776 1590 -776Q1599 -776 1606 -772Q1607 -769 1600 -768Q1593 -768 1591 -765Q1589 -762 1589 -751Q1589 -735 1596 -726Q1602 -717 1596 -702Q1586 -679 1591 -674Q1596 -669 1630 -665Q1670 -661 1678 -652Q1683 -646 1683 -640Q1683 -633 1677 -615Q1669 -596 1633 -612Q1622 -616 1609 -618Q1596 -621 1586 -620Q1577 -618 1577 -613Q1577 -607 1572 -594Q1566 -582 1562 -562L1558 -544H1573Q1587 -544 1604 -538Q1617 -532 1620 -529Q1622 -526 1622 -513Q1622 -501 1616 -485Q1610 -469 1606 -467Q1603 -467 1558 -466Q1487 -464 1465 -446Q1458 -438 1440 -443Q1423 -448 1412 -461Q1404 -472 1402 -478Q1401 -483 1406 -493Q1412 -506 1458 -525Q1469 -530 1473 -539Q1477 -548 1480 -585L1482 -613L1467 -610Q1451 -607 1433 -597Q1399 -581 1383 -597Q1352 -627 1431 -647Q1433 -648 1434 -648Q1472 -656 1479 -659Q1491 -662 1480 -732Q1477 -755 1474 -761Q1472 -767 1465 -768L1460 -771Q1461 -771 1468 -773Q1474 -774 1477 -776Q1480 -778 1479 -780Q1477 -784 1484 -786Q1491 -788 1502 -800Z';
@@ -3324,7 +3325,7 @@ document.addEventListener('click', function (e) {
 });
 
 /* ---------- 状态 ---------- */
-const DEFAULT_SETTINGS = { swipeNav: true, chNav: true, practiceStyle: 'single', tipPracticeSeen: false, theme: 'light', fontSize: 16, lineHeight: 1.75, optionGap: 10, density: 'comfort', autoExplain: true, autoNext: false, showSheet: true, guideSeen: false, practiceMode: 'normal', shortcutPos: 'dock', flowDialog: false, finPopup: true, expMode: 'auto', multiWarn: true, showModeRow: false, showTools: true, showTags: false, backupSnoozeUntil: 0 };
+const DEFAULT_SETTINGS = { inkBtn: true, swipeNav: true, chNav: true, practiceStyle: 'single', tipPracticeSeen: false, theme: 'light', fontSize: 16, lineHeight: 1.75, optionGap: 10, density: 'comfort', autoExplain: true, autoNext: false, showSheet: true, guideSeen: false, practiceMode: 'normal', shortcutPos: 'dock', flowDialog: false, finPopup: true, expMode: 'auto', multiWarn: true, showModeRow: false, showTools: true, showTags: false, backupSnoozeUntil: 0 };
 const flowOpt = k => { const v = (state.settings || {})[k]; return v === undefined ? DEFAULT_SETTINGS[k] : v; };
 const DEFAULT_PLAN = { dailyQ: 30, dailyR: 20, weekly: 150, course: '', chapter: '', chapters: [], updatedAt: 0 };
 
@@ -3455,11 +3456,12 @@ const Store = {
     return { id: bank.id, name: bank.name, subject: bank.subject || '', count: (bank.questions || []).length, createdAt: bank.createdAt || Date.now(), updatedAt: bank.updatedAt || Date.now(), lastUsedAt: bank.lastUsedAt || 0 };
   },
   async getBank(id) {
-    if (this.mode === 'idb') return (await this.idbReq(STORE_BANKS, 'readonly', s => s.get(id))) ?? null;
-    if (this.mode === 'ls') { const v = localStorage.getItem('xh:bank:' + id); return v ? JSON.parse(v) : null; }
+    if (this.mode === 'idb') return safeBank((await this.idbReq(STORE_BANKS, 'readonly', s => s.get(id))) ?? null);
+    if (this.mode === 'ls') { const v = localStorage.getItem('xh:bank:' + id); return v ? safeBank(JSON.parse(v)) : null; }
     return null;
   },
   async saveBank(bank) {
+    safeBank(bank);
     bank.updatedAt = Date.now();
     if (this.mode === 'idb') await this.idbReq(STORE_BANKS, 'readwrite', s => s.put(bank));
     else if (this.mode === 'ls') localStorage.setItem('xh:bank:' + bank.id, JSON.stringify(bank));
@@ -3486,12 +3488,12 @@ const Store = {
     await this.saveIndex();
   },
   async getProgress(id) {
-    if (this.mode === 'idb') return (await this.idbReq(STORE_PROGRESS, 'readonly', s => s.get(id))) ?? null;
-    if (this.mode === 'ls') { const v = localStorage.getItem('xh:prog:' + id); return v ? JSON.parse(v) : null; }
+    if (this.mode === 'idb') return safeProgress((await this.idbReq(STORE_PROGRESS, 'readonly', s => s.get(id))) ?? null);
+    if (this.mode === 'ls') { const v = localStorage.getItem('xh:prog:' + id); return v ? safeProgress(JSON.parse(v)) : null; }
     return null;
   },
   async saveProgress(id, obj) {
-    const rec = Object.assign({ bankId: id }, obj, { updatedAt: Date.now() });
+    const rec = safeProgress(Object.assign({ bankId: id }, obj, { updatedAt: Date.now() }));
     if (this.mode === 'idb') await this.idbReq(STORE_PROGRESS, 'readwrite', s => s.put(rec));
     else if (this.mode === 'ls') localStorage.setItem('xh:prog:' + id, JSON.stringify(rec));
     const practiced = Object.keys(rec.records || {}).filter(qid => {
@@ -3930,6 +3932,7 @@ function renderShell(view, title, opts) {
       (opts.sub ? '<div class="sub">' + esc(opts.sub) + '</div>' : '') + '</div>') +
     (opts.right || '');
   const showHeader = !opts.bare && headerInner.replace(/\s/g, '') !== '';
+  if (typeof grabChSide === 'function') grabChSide();
   document.body.innerHTML =
     (showHeader ? '<header class="app-header">' + headerInner + '</header>' : '') +
     '<main id="view" class="page' + (opts.wide ? ' wide' : '') + '">' + view + '</main>' +
@@ -5183,6 +5186,7 @@ function viewSettings() {
       sw('multiWarn', '多选题只选一项时提醒') +
       sw('finPopup', '做完最后一题时弹出小结') +
       sw('swipeNav', '左右滑动切换题目（逐题作答）') +
+      sw('inkBtn', '触控笔勾画按钮（平板）') +
       '<div class="field"><span>答题后的解析</span><div class="seg" style="width:100%">' +
         [['auto', '自动显示'], ['wrong', '仅答错时'], ['tap', '手动查看']].map(([k, t]) => '<button class="' + (flowOpt('expMode') === k ? 'on' : '') + '" data-action="set-exp" data-v="' + k + '">' + t + '</button>').join('') + '</div></div>' +
       '</div></div>' +
@@ -5716,6 +5720,35 @@ const XH_FORMAT_VER = 1;
 const KIND_LIST = ['单选', '多选', '判断', '配伍', '简答', '病案'];
 const KIND_MAP_CN = { single: '单选', multiple: '多选', judge: '判断', match: '配伍', text: '简答', case: '病案' };
 
+/* 题号、章节号会写进页面属性里，导入和读写时把能截断属性的字符换成全角 */
+const SAFE_MAP = { '"': '”', "'": '’', '<': '＜', '>': '＞', '&': '＆', '`': '‘', '\\': '＼' };
+function safeId(v) { return String(v == null ? '' : v).replace(/["'<>&`\\]/g, c => SAFE_MAP[c]); }
+function safeBank(bank) {
+  if (!bank) return bank;
+  (bank.questions || []).forEach(q => { q.i = safeId(q.i); q.c = safeId(q.c); if (q.b != null) q.b = safeId(q.b); });
+  (bank.chapters || []).forEach(c => { c.id = safeId(c.id); });
+  return bank;
+}
+function deepSafe(v) {
+  if (typeof v === 'string') return safeId(v);
+  if (Array.isArray(v)) return v.map(deepSafe);
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { o[safeId(k)] = deepSafe(v[k]); }); return o; }
+  return v;
+}
+function safeProgress(p) {
+  if (!p) return p;
+  if (p.days && typeof p.days === 'object') {
+    const days = {};
+    Object.keys(p.days).forEach(k => {
+      if (!/^\\d{4}-\\d\\d-\\d\\d$/.test(k) || !p.days[k]) return;
+      const d = {}; Object.keys(p.days[k]).forEach(f => { d[safeId(f)] = Number(p.days[k][f]) || 0; });
+      days[k] = d;
+    });
+    p.days = days;
+  }
+  if (p.exams) p.exams = Array.isArray(p.exams) ? deepSafe(p.exams.filter(e => e && typeof e === 'object')) : [];
+  return p;
+}
 function uidBank() { return 'bk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function safeFile(s) { return String(s || '').replace(/[\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').slice(0, 40); }
 function nowStamp() { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -5752,7 +5785,7 @@ function questionFromExternal(raw, idx) {
   const malformed = options.findIndex(o => !/^[A-HＡ-Ｈ][.．、]/.test(o));
   // 选项允许不带字母前缀，渲染时会自动补
   const q = {
-    i: String(raw.id || raw.i || ('Q' + (idx + 1) + '-' + Math.random().toString(36).slice(2, 6))),
+    i: safeId(raw.id || raw.i || ('Q' + (idx + 1) + '-' + Math.random().toString(36).slice(2, 6))),
     n: Number(raw.number || raw.n || idx + 1),
     k: kind,
     s: stem,
@@ -5762,10 +5795,10 @@ function questionFromExternal(raw, idx) {
     }),
     a: isChoice ? answer.map(L => String(L).toUpperCase()).filter(L => /^[A-H]$/.test(L)) : answer.slice(),
     e: String(raw.explanation != null ? raw.explanation : (raw.e != null ? raw.e : '')),
-    c: String(raw.chapter != null ? raw.chapter : (raw.c != null ? raw.c : '01')),
+    c: safeId(raw.chapter != null ? raw.chapter : (raw.c != null ? raw.c : '01')),
     cn: String(raw.chapterName || raw.cn || ''),
     t: Array.isArray(raw.topics) ? raw.topics.map(String) : (Array.isArray(raw.t) ? raw.t.map(String) : []),
-    b: String(raw.bank || raw.b || 'all'),
+    b: safeId(raw.bank || raw.b || 'all'),
     g: String(raw.group || raw.g || ''),
     x: !!(raw.flags && raw.flags.examExcluded) || !!raw.x
   };
@@ -5871,7 +5904,7 @@ function copyText(text) {
     ta.remove(); return ok;
   } catch (e) { /* fall through */ }
   if (typeof openDialog === 'function') {
-    openDialog('<div class="dlg-title">无法自动复制</div><div class="small muted" style="margin-bottom:8px">浏览器阻止了剪贴板访问。请手动全选下面的文本并复制：</div><textarea class="dlg-textarea" rows="10" readonly onclick="this.select()">' + esc(text) + '</textarea>', { small: true });
+    openDialog('<div class="dlg-title">无法自动复制</div><div class="small muted" style="margin-bottom:8px">浏览器阻止了剪贴板访问。请手动全选下面的文本并复制：</div><textarea class="dlg-textarea" rows="10" readonly>' + esc(text) + '</textarea>', { small: true });
   }
   return false;
 }
@@ -6052,7 +6085,11 @@ async function restoreBackup(obj) {
     }
     await Store.loadIndex();
     if (typeof applyBackupLectures === 'function') await applyBackupLectures(obj.lectures, obj.lectureMarks);
-    if (obj.settings && typeof obj.settings === 'object') state.settings = Object.assign({ ...DEFAULT_SETTINGS }, state.settings, obj.settings);
+    if (obj.settings && typeof obj.settings === 'object') {
+      const good = {};
+      Object.keys(obj.settings).forEach(k => { const v = obj.settings[k]; if (!(k in DEFAULT_SETTINGS) || typeof v === typeof DEFAULT_SETTINGS[k]) good[k] = v; });
+      state.settings = Object.assign({ ...DEFAULT_SETTINGS }, state.settings, good, { updateSeen: APP.version });
+    }
     const open = currentNew || firstNew || (Store.index[0] && Store.index[0].id);
     if (open) await openBank(open); else { setBank(null); currentBankId = null; }
     applySettings();
@@ -6069,7 +6106,7 @@ function isRecordsFile(obj) {
     ((obj.data && obj.data.records && typeof obj.data.records === 'object') || (obj.records && typeof obj.records === 'object')));
 }
 async function adoptRecordsFile(obj) {
-  const d = (obj.data && obj.data.records) ? obj.data : obj;
+  const d = safeProgress((obj.data && obj.data.records) ? obj.data : obj);
   const recs = d.records || {}, n = Object.keys(recs).length;
   const lg = Store.legacy || { records: {}, days: {}, exams: [], plan: null, settings: null, session: null, at: Date.now(), source: '导入文件' };
   lg.records = Object.assign({}, lg.records || {}, recs);
@@ -6488,7 +6525,7 @@ function handleSwipe(dx, dy) {
   if (Math.abs(dx) <= 60 || Math.abs(dx) <= 1.5 * Math.abs(dy)) return;
   if (document.querySelector('dialog[open]')) return;
   const s = state.session; if (!s) return;
-  if (!flowOpt('swipeNav') || listStyleOn(s)) return;
+  if (window.__inkOn || !flowOpt('swipeNav') || listStyleOn(s)) return;
   if (dx < 0) {
     if (s.idx >= s.ids.length - 1) { toast('已是最后一题', 1200); bounce('right'); return; }
     nextQ();
@@ -6740,18 +6777,16 @@ function showGuide() {
 }
 function showUpdate(force) {
   if (!force && state.settings.updateSeen === APP.version) return false;
+  state.settings.updateSeen = APP.version; Store.schedule(); // 弹出过就算看过，怎么关都一样
   const items = updateItems();
   openDialog('<div class="dlg-title">更新公告 <span class="version-tag">v' + APP.version + '</span></div>' +
     '<ul class="update-list">' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
-    '<label class="switch-row" style="margin-top:6px"><span>以后不再显示本版本公告</span><input type="checkbox" id="upd-hide"></label>' +
+    '<div class="form-hint">之后可在「我的 → 更新公告」里再看</div>' +
     '<div class="btn-row" style="margin-top:12px"><button class="btn primary" data-action="ack-update">我知道了</button></div>', { small: false, scroll: true });
   return true;
 }
 function ackUpdate() {
-  const hide = document.getElementById('upd-hide');
-  if (hide && hide.checked) { state.settings.updateSeen = APP.version; Store.schedule(); }
   closeDialog();
-  if (!state.settings.guideSeen) showGuide();
 }
 
 /* ---------- 数据与备份 ---------- */
@@ -6902,10 +6937,10 @@ document.addEventListener('click', function (e) {
 
 function updateItems() {
   return [
-    '「不确定」换成「移出范围」：不考的题以后不再出现，可在「练习 → 已移出的题」恢复',
-    '章节的选择题做完就算完成；有简答题的章节会标出来',
-    '修复几处乱跳：重做本题后旧答案又出现、自动下一题连跳、换题后页面停在半中间',
-    '「我的」里新增反馈邮箱和声明'
+    '平板做题时可以用触控笔勾画，换题自动清除',
+    '修复安全问题：导入的题库不能再夹带脚本运行',
+    '修复答对自动下一题时，章节目录和题号面板乱跳',
+    '更新公告每个版本只自动弹一次；第一次使用只显示引导'
   ];
 }
 
@@ -6921,7 +6956,6 @@ function afterRender() {
       if (dlg.dataset.guide === '1') {
         dlg.dataset.guide = '';
         state.settings.guideSeen = true; Store.schedule();
-        setTimeout(() => { if (state.settings.updateSeen !== APP.version) showUpdate(false); }, 260);
       }
     });
   }
@@ -7112,8 +7146,11 @@ document.addEventListener('keydown', e => practiceKeyNav(e));
 /* ---------- 首页首次引导 ---------- */
 function postRender() {
   afterRender();
-  if (!state.settings.guideSeen) setTimeout(showGuide, 320);
-  else if (state.settings.updateSeen !== APP.version) setTimeout(() => showUpdate(false), 320);
+  setTimeout(() => {
+    if (document.querySelector('dialog[open]')) return; // 已有弹窗（如整包载入确认）就下次再说
+    if (!state.settings.guideSeen) { state.settings.updateSeen = APP.version; showGuide(); } // 新用户不看旧版改动
+    else showUpdate(false);
+  }, 320);
 }
 /* ===== feature3.js ===== */
 /* ================= 悬壶 v3 · 背题 / 错选项 / 标熟 / 章节历史 ================= */
@@ -9230,6 +9267,12 @@ function openChDrawer(mode, cur) {
 
 /* 平板 / 电脑：左侧可收起目录栏 */
 if (uiFlag('uiChMini')) document.documentElement.setAttribute('data-ch-mini', '');
+/* 整页重绘会把目录栏一起清掉，所以要在清掉之前记住滚动位置 */
+var chKeep = null;
+function grabChSide() {
+  const a = document.getElementById('chside'), l = a && a.querySelector('.chd-list');
+  if (l) chKeep = { key: a.dataset.key, cur: a.dataset.cur, top: l.scrollTop };
+}
 function renderChSide() {
   const r = state.route || {}, s = state.session;
   let mode = '', cur = '';
@@ -9237,16 +9280,25 @@ function renderChSide() {
   else if (r.name === 'chreview') { mode = 'review'; cur = r.arg; }
   const show = mode && window.innerWidth >= 768 && chapNavList().length >= 2;
   document.body.classList.toggle('has-chside', !!show);
+  grabChSide();
   const old = document.getElementById('chside'); if (old) old.remove();
+  const keep = chKeep; chKeep = null;
   if (!show) return;
   const list = chapNavList();
   const a = document.createElement('aside'); a.id = 'chside'; a.className = 'chside'; a.setAttribute('aria-label', '章节目录');
   a.innerHTML = '<div class="cs-head">' + brandGourd() + '<div class="t"><b>' + esc((BANK && BANK.name) || '题库') + '</b><span>' + (mode === 'review' ? '背题' : '做题') + '</span></div></div>' +
     '<div class="cs-sub"><span>章节目录</span><span>' + list.length + ' 章</span></div><div class="chd-list">' + chapListRows(mode, cur) + '</div>' +
     '<button type="button" class="cs-fold" title="收起 / 展开目录">' + icon('back', 20) + '<span class="lb">收起目录</span></button>';
+  a.dataset.key = (currentBankId || '') + '|' + mode; a.dataset.cur = cur;
   document.body.appendChild(a);
   const lst = a.querySelector('.chd-list'), on = a.querySelector('.chd-row.on');
-  if (on) lst.scrollTop = on.offsetTop - lst.clientHeight / 2 + on.offsetHeight / 2;
+  const same = keep && keep.key === a.dataset.key;
+  if (same) lst.scrollTop = keep.top;
+  // 只在第一次打开，或换了章节且它不在可见范围时，才把当前章节挪到中间
+  if (on && (!same || keep.cur !== cur)) {
+    const x = on.getBoundingClientRect(), y = lst.getBoundingClientRect();
+    if (!same || x.top < y.top || x.bottom > y.bottom) lst.scrollTop = on.offsetTop - lst.clientHeight / 2 + on.offsetHeight / 2;
+  }
 }
 document.addEventListener('click', function (e) {
   if (e.target.closest('.cs-fold')) uiFlag('uiChMini', document.documentElement.toggleAttribute('data-ch-mini'));
@@ -10412,6 +10464,235 @@ document.addEventListener('input', function (e) {
     if (box) box.innerHTML = lecSearchHtml(lecSearch);
   }
 });
+;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
+</script>
+<script data-xh>/* ===== 3.8.3：题号面板重绘后保持滚动位置 ===== */
+(function () {
+  let mem = null;
+  const inView = side => {
+    const c = side.querySelector('.num-cell.cur'); if (!c) return true;
+    const a = c.getBoundingClientRect(), b = side.getBoundingClientRect();
+    return a.top >= b.top && a.bottom <= b.bottom;
+  };
+  const __render383 = render;
+  render = function () {
+    const old = document.getElementById('practice-side');
+    if (mem && old && old.clientHeight) { mem.top = old.scrollTop; mem.vis = inView(old); }
+    __render383.apply(this, arguments);
+    const side = document.getElementById('practice-side'), s = state.session;
+    if (!side || !s) { mem = null; return; }
+    const same = mem && mem.s === s;
+    if (same) side.scrollTop = mem.top;
+    // 第一次进入，或当前题号刚刚走出可见范围时，才滚动面板
+    if (side.clientHeight && (!same || (mem.idx !== s.idx && mem.vis)) && !inView(side)) {
+      const c = side.querySelector('.num-cell.cur');
+      side.scrollTop += c.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 3;
+    }
+    mem = { s, idx: s.idx, top: side.scrollTop, vis: inView(side) };
+  };
+})();
+;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
+</script>
+<script data-xh>/* ===== 触控笔勾画（临时草稿，换题即清） ===== */
+(function () {
+  const isTablet = () => (navigator.maxTouchPoints || 0) > 0 && Math.min(screen.width, screen.height) >= 600 && window.innerWidth >= 600;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 隐私模式忽略 */ } };
+  const TOOLS = { red: { c: '#e0393e', w: 2.4, a: 1 }, blue: { c: '#2f6fe4', w: 2.4, a: 1 }, mark: { c: '#ffd12e', w: 18, a: .38 } };
+  let on = false, tool = 'red', key = '', strokes = [], hist = [], cur = null, lastPtr = '', pan = null;
+  let penSeen = get('xhInkPen') === '1';
+  // 没手动选过时：还没见过触控笔就让手指也能画（普通电容笔会被当成手指）
+  const fingerOn = () => { const v = get('xhInkFinger'); return v == null ? !penSeen : v === '1'; };
+
+  const style = document.createElement('style');
+  style.textContent =
+    '.ink-host{position:relative}' +
+    '.ink-canvas{position:absolute;left:0;top:0;pointer-events:none;z-index:5}' +
+    '.ink-ui{position:fixed;z-index:45;-webkit-user-select:none;user-select:none}' +
+    '.ink-ui button{font:inherit;cursor:pointer;touch-action:manipulation}' +
+    '.ink-fab{width:54px;height:54px;border-radius:50%;border:1px solid rgba(127,127,127,.28);background:var(--bg-elev);color:var(--primary-ink);font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.14)}' +
+    '.ink-bar{display:flex;gap:4px;padding:6px;border-radius:999px;border:1px solid rgba(127,127,127,.28);background:var(--bg-elev);box-shadow:0 6px 22px rgba(0,0,0,.18);transform:translateX(-50%);white-space:nowrap}' +
+    '.ink-bar button{min-width:44px;height:42px;padding:0 10px;border-radius:999px;border:0;background:none;color:inherit;font-size:13px}' +
+    '.ink-bar button[aria-pressed="true"]{background:var(--primary);color:#fff}' +
+    '.ink-dot{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;box-shadow:0 0 0 2px #fff}' +
+    'body.ink-on .ink-host{padding-bottom:80px;-webkit-user-select:none;user-select:none}';
+  document.head.appendChild(style);
+
+  /* 当前可勾画的页面：逐题作答、模拟考试 */
+  function target() {
+    const r = state.route || {};
+    if (!isTablet() || state.settings.inkBtn === false) return null;
+    if (r.name === 'practice') {
+      const s = state.session, host = document.getElementById('practice-main'), q = currentQ();
+      if (!s || !host || !q || listStyleOn(s)) return null;
+      return { host, key: 'p|' + (s.chapterId || '') + '|' + s.mode + '|' + q.i };
+    }
+    if (r.name === 'exam') {
+      const ex = state.examSession, card = document.querySelector('.q-card');
+      if (!ex || ex.finished || !card) return null;
+      return { host: card.parentElement, key: 'e|' + ex.id + '|' + ex.ids[ex.idx] };
+    }
+    return null;
+  }
+
+  const canvas = document.createElement('canvas'); canvas.className = 'ink-canvas';
+  const ro = window.ResizeObserver ? new ResizeObserver(() => fit()) : null;
+  let host = null, ctx = null, scale = 1;
+
+  function fit() {
+    if (!host || !canvas.isConnected) return;
+    const w = host.clientWidth, top = host.getBoundingClientRect().top + window.scrollY;
+    canvas.style.display = 'none'; // 量高度时别把画布自己算进去
+    const h = Math.max(host.scrollHeight, window.innerHeight - top);
+    canvas.style.display = '';
+    const sc = Math.min(window.devicePixelRatio || 1, Math.sqrt(12e6 / Math.max(1, w * h)));
+    if (canvas.width !== Math.round(w * sc) || canvas.height !== Math.round(h * sc) || sc !== scale) {
+      scale = sc;
+      canvas.width = Math.round(w * sc); canvas.height = Math.round(h * sc);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      redraw();
+    }
+    place();
+  }
+
+  function paint(s, from) {
+    const t = TOOLS[s.tool], p = s.pts;
+    ctx.globalAlpha = t.a; ctx.strokeStyle = ctx.fillStyle = t.c; ctx.lineWidth = t.w; ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (p.length === 1) { ctx.arc(p[0][0], p[0][1], t.w / 2, 0, Math.PI * 2); ctx.fill(); return; }
+    const i0 = Math.max(0, (from || 1) - 1);
+    ctx.moveTo(p[i0][0], p[i0][1]);
+    for (let i = i0 + 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
+    ctx.stroke();
+  }
+  function redraw() {
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    strokes.forEach(s => paint(s));
+  }
+
+  /* 工具条 */
+  const ui = document.createElement('div'); ui.className = 'ink-ui';
+  function drawUi() {
+    const b = (act, label, pressed, aria) => '<button type="button" data-ink="' + act + '"' + (pressed == null ? '' : ' aria-pressed="' + pressed + '"') + ' aria-label="' + aria + '">' + label + '</button>';
+    const dot = c => '<span class="ink-dot" style="background:' + c + '"></span>';
+    ui.innerHTML = !on
+      ? '<button type="button" class="ink-fab" data-ink="open">勾画</button>'
+      : '<div class="ink-bar">' + b('red', dot(TOOLS.red.c), tool === 'red', '红笔') + b('blue', dot(TOOLS.blue.c), tool === 'blue', '蓝笔') +
+        b('mark', '荧光', tool === 'mark', '荧光笔') + b('erase', '橡皮', tool === 'erase', '橡皮') +
+        b('undo', '撤销', null, '撤销') + b('clear', '清除', null, '清除') +
+        b('finger', '手指也能画', fingerOn(), '手指也能画') + b('close', '完成', null, '退出勾画') + '</div>';
+  }
+  function place() {
+    if (!host || !ui.isConnected) return;
+    const r = host.getBoundingClientRect(), dock = document.querySelector('.practice-main .dock, .quiz-actions');
+    let bottom = 24;
+    if (dock) { const d = dock.getBoundingClientRect(); if (d.height && d.bottom > window.innerHeight - 40 && d.top < window.innerHeight) bottom = window.innerHeight - d.top + 12; }
+    ui.style.bottom = bottom + 'px';
+    ui.style.left = (on ? r.left + r.width / 2 : Math.min(r.right, window.innerWidth) - 70) + 'px';
+  }
+  ui.addEventListener('click', e => {
+    const b = e.target.closest('[data-ink]'); if (!b) return;
+    e.stopPropagation();
+    const a = b.dataset.ink;
+    if (a === 'open') on = true;
+    else if (a === 'close') on = false;
+    else if (a === 'undo') { const h = hist.pop(); if (h) { if (h.add) strokes.splice(strokes.indexOf(h.add), 1); else strokes.push.apply(strokes, h.del); redraw(); } }
+    else if (a === 'clear') { if (strokes.length) { hist.push({ del: strokes }); strokes = []; redraw(); } }
+    else if (a === 'finger') set('xhInkFinger', fingerOn() ? '0' : '1');
+    else tool = a;
+    apply();
+    if (a === 'open') toast(fingerOn() ? '勾画中：笔或手指直接画，两根手指滑动页面' : '勾画中：笔负责画，手指照常滑动和点选', 2600);
+  });
+  function apply() {
+    window.__inkOn = on && !!host;
+    document.body.classList.toggle('ink-on', window.__inkOn);
+    drawUi(); fit(); place();
+  }
+
+  function sync() {
+    const t = target();
+    if (!t) {
+      host = null; window.__inkOn = false; on = false; key = ''; strokes = []; hist = []; cur = null;
+      canvas.remove(); ui.remove(); if (ro) ro.disconnect(); document.body.classList.remove('ink-on');
+      return;
+    }
+    if (t.key !== key) { key = t.key; strokes = []; hist = []; cur = null; redraw(); } // 换题即清
+    if (t.host !== host || !canvas.isConnected) {
+      host = t.host; host.classList.add('ink-host'); host.appendChild(canvas); ctx = canvas.getContext('2d');
+      canvas.width = 0; if (ro) { ro.disconnect(); ro.observe(host); }
+    }
+    if (!ui.isConnected) document.body.appendChild(ui);
+    apply();
+  }
+
+  /* 触摸：笔（或允许时的手指）落在题目区域就画，其余照常 */
+  const point = t => { const r = host.getBoundingClientRect(); return [Math.round((t.clientX - r.left) * 10) / 10, Math.round((t.clientY - r.top) * 10) / 10]; };
+  const hit = (s, p) => s.pts.some((a, i) => {
+    const b = s.pts[i + 1] || a, dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+    const k = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0;
+    return Math.hypot(p[0] - a[0] - k * dx, p[1] - a[1] - k * dy) <= 10 + TOOLS[s.tool].w / 2;
+  });
+  function eraseAt(p) {
+    const gone = strokes.filter(s => hit(s, p));
+    if (!gone.length) return;
+    strokes = strokes.filter(s => gone.indexOf(s) < 0);
+    cur.del.push.apply(cur.del, gone); redraw();
+  }
+  function finish() {
+    if (!cur) return;
+    if (cur.stroke) hist.push({ add: cur.stroke }); else if (cur.del.length) hist.push({ del: cur.del });
+    if (cur.stroke && cur.stroke.tool === 'mark') redraw();
+    cur = null;
+  }
+  const eat = e => { if (e.cancelable) e.preventDefault(); e.stopPropagation(); };
+  const midY = ts => (ts[0].clientY + ts[1].clientY) / 2;
+
+  document.addEventListener('pointerdown', e => { lastPtr = e.pointerType; }, true);
+  document.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0];
+    const pen = t.touchType === 'stylus' || lastPtr === 'pen';
+    if (pen && !penSeen) { penSeen = true; set('xhInkPen', '1'); if (on) drawUi(); }
+    if (!on || !host || !host.contains(e.target) || (e.target.closest && e.target.closest('.dock, .quiz-actions, .quiz-top, .exam-tools, .sheet-grid, input, textarea'))) return;
+    if (cur && cur.pen && !pen) { eat(e); return; } // 正在写字时忽略手掌
+    if (!pen && !fingerOn()) return;
+    if (!pen && e.touches.length === 2) { // 第二根手指：撤掉刚起的笔画，改为滑动页面
+      if (cur && cur.stroke) { strokes.splice(strokes.indexOf(cur.stroke), 1); redraw(); } else if (cur) { strokes.push.apply(strokes, cur.del); redraw(); }
+      cur = null; pan = midY(e.touches); eat(e); return;
+    }
+    if (pan != null || cur) { eat(e); return; }
+    eat(e);
+    const p = point(t);
+    if (tool === 'erase') { cur = { id: t.identifier, pen, del: [] }; eraseAt(p); return; }
+    cur = { id: t.identifier, pen, del: [], stroke: { tool, pts: [p] } };
+    strokes.push(cur.stroke); paint(cur.stroke);
+  }, { capture: true, passive: false });
+  document.addEventListener('touchmove', e => {
+    if (pan != null) { eat(e); if (e.touches.length >= 2) { const y = midY(e.touches); window.scrollBy(0, pan - y); pan = y; } return; }
+    if (!cur) return;
+    const t = Array.prototype.find.call(e.changedTouches, x => x.identifier === cur.id);
+    eat(e);
+    if (!t) return;
+    const p = point(t);
+    if (!cur.stroke) { eraseAt(p); return; }
+    const n = cur.stroke.pts.push(p) - 1;
+    if (cur.stroke.tool === 'mark') redraw(); else paint(cur.stroke, n);
+  }, { capture: true, passive: false });
+  const end = e => {
+    if (pan != null) { eat(e); if (!e.touches.length) pan = null; return; }
+    if (cur && Array.prototype.some.call(e.changedTouches, x => x.identifier === cur.id)) { eat(e); finish(); }
+  };
+  document.addEventListener('touchend', end, { capture: true, passive: false });
+  document.addEventListener('touchcancel', end, { capture: true, passive: false });
+
+  window.addEventListener('resize', () => sync());
+  window.addEventListener('scroll', () => place(), { passive: true });
+  const __renderInk = render;
+  render = function () { __renderInk.apply(this, arguments); sync(); };
+  window.__ink = { sync, count: () => strokes.length };
+  sync();
+})();
 ;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
 </script>
 </body>
