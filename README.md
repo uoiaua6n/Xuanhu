@@ -32,7 +32,7 @@
 
 有问题或建议，欢迎在 [Issues](https://github.com/uoiaua6n/Xuanhu/issues) 留言。
 
-当前版本：v3.8.3（先行测试版）
+当前版本：v3.8.4（先行测试版）
 
 ## 声明
 

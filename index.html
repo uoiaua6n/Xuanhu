@@ -792,6 +792,12 @@ button.icon-btn { border: 0; background: transparent; color: var(--text-2); }
 .num-legend .l-bad { background: var(--bad-soft); border: 1px solid var(--bad); }
 .num-legend .l-self { background: var(--teal-soft); border: 1px solid var(--primary-2); }
 .num-legend .l-blank { background: var(--bg-elev); border: 1px solid var(--border-strong); }
+/* 答对 / 答错 / 自评：整格实色底，数字统一白色（所有主题一致） */
+html:not(#_) .num-cell.ok, html:not(#_) .num-legend .l-ok { background: #1c9563; border-color: #1c9563; }
+html:not(#_) .num-cell.bad, html:not(#_) .num-legend .l-bad { background: #d93a4e; border-color: #d93a4e; }
+html:not(#_) .num-cell.self, html:not(#_) .num-legend .l-self { background: #c47400; border-color: #c47400; }
+html:not(#_) .num-cell.ok, html:not(#_) .num-cell.bad, html:not(#_) .num-cell.self { color: #fff; }
+html:not(#_) .num-cell.cur:not(.blank) { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 /* 面板开关按钮 */
 .panel-toggle { display: inline-flex; align-items: center; gap: 5px; }
@@ -2412,6 +2418,8 @@ html:not([data-skin="whale"]):not(#_) .home-head .ac-entry {
 
 /* 首页：今日面板 */
 .today { margin-top: 16px; background: var(--bg-elev); border: 1px solid var(--card-line); border-radius: 24px; padding: 20px 18px 18px; box-shadow: var(--shadow); }
+.home-resume { margin-top: 16px; }
+.home-resume .resume-card { margin: 0; }
 .today-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .today-kicker { font-size: .72rem; color: var(--text-3); letter-spacing: .2em; }
 .today-title { font-family: var(--font-serif); font-size: 1.36rem; margin-top: 4px; letter-spacing: .04em; }
@@ -2534,7 +2542,7 @@ body.no-nav .toast-wrap { bottom: calc(150px + var(--safe-b)); }
   .home-grid .bank-list { display: flex; flex-direction: column; }
   .practice-layout { display: grid; grid-template-columns: minmax(0, 720px) 290px; gap: 30px; justify-content: center; align-items: start; max-width: none; }
   .practice-layout .side-tools:not(.pos-dock) { position: fixed; transform: translateY(-50%); }
-  .practice-layout .side-tools.pos-br, .practice-layout .side-tools.pos-bl { transform: none; }
+  .practice-layout .side-tools.pos-br, .practice-layout .side-tools.pos-bl { transform: none; top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); }
   .practice-main { padding-bottom: 24px; }
   .dock { position: sticky; bottom: 16px; margin-top: 22px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
   .practice-side, .practice-side.open { position: sticky; top: 16px; margin: 62px 0 0; max-width: none; max-height: calc(100vh - 90px); overflow-y: auto; padding: 16px; border-width: 1px; border-radius: 18px; box-shadow: none; }
@@ -2814,6 +2822,16 @@ html:not([data-skin="whale"]) .practice-main .lp-card { margin: 0 0 14px; scroll
 #totop.show { display: flex; animation: ttIn .18s ease both; }
 @keyframes ttIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media print { #totop, .chside { display: none !important; } }
+/* 左侧悬浮的快捷按钮要让开章节目录，否则被整个盖住 */
+@media (min-width: 768px) { html body.has-chside .side-tools.pos-left, html body.has-chside .side-tools.pos-bl { left: calc(var(--cw) + 10px); } }
+/* 悬浮按钮单独占一条边，不压题目和题号栏 */
+@media (min-width: 768px) {
+  html .practice-layout.float-tools .practice-body { padding-left: 0; padding-right: 0; }
+  html .practice-layout.float-tools.tools-left { padding-left: 50px; }
+  html .practice-layout.float-tools.tools-right { padding-right: 50px; }
+}
+/* 平板做题：不让整页回弹拖动 */
+@media (pointer: coarse) and (min-width: 600px) { html, body { overscroll-behavior: none; } .chside, .practice-side { overscroll-behavior: contain; } }
 
 /* v4.12 整章展开：每题工具栏 */
 .lp-tools { display: flex; align-items: center; gap: 4px; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
@@ -3067,7 +3085,7 @@ window.XH_PACK = (document.getElementById('xh-pack') || {}).textContent || '';
 
 /* 多题库版：BANK 由启动流程按需装载，页面本身不内置题库 */
 let BANK = null;
-const APP = { schema: 4, name: '悬壶', version: '3.8.3', format: 'xuanhu-bank' };
+const APP = { schema: 4, name: '悬壶', version: '3.8.4', format: 'xuanhu-bank' };
 
 /* 品牌艺术字：字形取自开源毛笔字体 Ma Shan Zheng（SIL OFL 1.1），已转为矢量路径，离线可用 */
 const BRAND_WORD = 'M273 -130Q286 -139 295 -122Q303 -110 303 -104Q303 -97 308 -87Q317 -75 312 -44Q307 -13 294 7Q275 38 269 44Q263 51 258 51Q246 51 236 31Q226 11 226 -15Q226 -25 234 -50Q241 -75 250 -93Q265 -125 273 -130ZM609 -137Q611 -141 616 -141Q624 -141 641 -134Q658 -126 663 -121Q671 -111 689 -98Q707 -85 714 -84Q724 -81 746 -60Q769 -39 775 -26Q780 -15 784 16Q788 46 785 56Q782 66 772 71Q761 76 745 84Q720 101 638 105Q595 108 562 100Q437 66 393 -27Q376 -59 377 -74Q377 -94 383 -94Q389 -95 407 -78Q426 -57 441 -46Q456 -35 463 -29Q481 -12 546 3Q570 9 583 10Q596 10 628 6Q658 2 668 0Q678 -2 681 -7Q685 -13 684 -17Q682 -21 672 -33Q659 -51 646 -74Q634 -97 630 -99Q625 -102 616 -118Q606 -134 609 -137ZM453 -192Q472 -204 522 -184Q555 -172 555 -168Q555 -164 566 -167Q578 -169 578 -161Q578 -154 569 -130Q557 -102 540 -88Q522 -74 508 -82Q499 -86 484 -102Q468 -118 458 -130Q447 -147 447 -168Q447 -189 453 -192ZM703 -214Q705 -221 708 -222Q712 -223 727 -222Q762 -218 819 -191Q838 -182 842 -173Q847 -164 844 -143Q841 -129 824 -115Q807 -101 800 -101Q786 -101 750 -137Q733 -155 715 -167Q700 -177 698 -186Q695 -196 703 -214ZM424 -808Q465 -817 548 -809Q575 -805 598 -794Q620 -783 626 -770Q633 -754 615 -631Q613 -611 613 -543V-475L634 -474Q665 -472 727 -478Q789 -483 796 -487Q805 -493 826 -496Q847 -499 850 -494Q853 -490 870 -478Q890 -464 897 -454Q904 -445 903 -432Q903 -416 898 -406Q892 -395 884 -396Q860 -399 740 -402Q619 -406 609 -404Q583 -397 615 -377Q618 -375 623 -372Q647 -359 649 -354Q651 -349 656 -349Q660 -349 680 -331Q693 -318 696 -313Q698 -308 698 -292Q698 -265 686 -248Q674 -232 657 -235Q644 -238 636 -244Q628 -250 609 -274Q586 -301 582 -301Q570 -301 505 -240Q483 -220 458 -208Q434 -196 389 -184Q337 -173 329 -176Q310 -184 305 -245L302 -271L321 -291Q341 -311 348 -322L372 -350Q394 -377 377 -376Q367 -376 333 -367Q259 -345 228 -331Q196 -317 185 -301Q175 -286 163 -281Q151 -276 141 -283Q131 -288 118 -291Q109 -292 106 -296Q102 -299 100 -311Q96 -324 98 -330Q100 -336 112 -350Q124 -365 157 -376Q190 -388 273 -407Q336 -422 343 -426Q350 -430 350 -446Q350 -463 352 -577Q353 -718 367 -721Q373 -722 388 -699Q395 -690 388 -675Q382 -660 384 -658Q385 -656 404 -665Q423 -674 450 -682Q477 -689 488 -689Q498 -689 506 -678Q515 -667 515 -653Q515 -637 506 -631Q497 -625 470 -624Q440 -623 426 -616Q412 -608 398 -606Q388 -604 386 -601Q384 -598 383 -584Q382 -565 384 -565Q386 -565 422 -575Q493 -596 509 -580Q516 -573 518 -554Q519 -534 512 -529Q506 -524 481 -525Q456 -525 423 -518L389 -511L391 -476Q394 -440 395 -439Q398 -436 456 -448Q515 -461 519 -464Q524 -470 530 -608Q535 -746 530 -751Q526 -755 487 -756Q461 -757 450 -756Q439 -755 423 -748Q398 -737 390 -740Q384 -742 378 -756Q373 -771 375 -781Q376 -787 391 -795Q406 -803 424 -808ZM549 -388Q549 -395 546 -397Q544 -399 536 -399Q524 -400 514 -397Q505 -394 490 -393Q479 -393 474 -388Q469 -384 455 -365Q422 -314 400 -291Q389 -281 391 -278Q396 -274 458 -290Q521 -307 541 -316Q551 -322 554 -325Q557 -328 556 -334Q553 -343 550 -348Q547 -351 546 -358Q544 -365 544 -371Q545 -377 547 -377Q551 -377 549 -388ZM1563 -348Q1566 -352 1574 -352Q1582 -352 1596 -342Q1610 -331 1610 -326Q1610 -321 1620 -301Q1627 -287 1628 -280Q1629 -273 1625 -246Q1621 -210 1615 -188Q1612 -176 1611 -170Q1610 -165 1610 -161Q1610 -157 1611 -156Q1612 -156 1614 -156Q1620 -156 1641 -187Q1662 -218 1675 -233Q1684 -244 1688 -245Q1692 -246 1702 -243Q1742 -228 1743 -214Q1746 -173 1714 -156Q1700 -149 1674 -122Q1648 -95 1625 -80Q1611 -69 1606 -63Q1601 -57 1598 -44Q1593 -25 1595 -20Q1597 -17 1638 -14Q1678 -11 1719 -11Q1758 -10 1760 -6Q1763 -1 1775 2Q1790 6 1794 12Q1798 17 1798 37Q1798 53 1796 59Q1793 65 1785 73Q1777 81 1772 82Q1768 84 1757 82Q1741 80 1730 74Q1720 69 1690 62Q1662 55 1583 54Q1504 53 1477 60Q1455 64 1424 70Q1403 75 1378 84Q1352 94 1342 102Q1336 107 1322 105Q1309 103 1306 96Q1304 90 1296 81Q1280 64 1291 41Q1297 30 1310 26Q1323 21 1373 9L1411 0L1412 -37Q1413 -72 1411 -72Q1409 -72 1401 -64Q1396 -57 1392 -56Q1388 -56 1372 -61Q1356 -67 1351 -71Q1346 -75 1338 -93Q1329 -109 1328 -116Q1327 -123 1330 -135Q1333 -153 1340 -160Q1346 -167 1355 -164Q1408 -145 1410 -163Q1411 -169 1412 -206Q1412 -242 1416 -256Q1419 -270 1418 -283Q1418 -296 1422 -296Q1425 -296 1430 -307Q1436 -322 1462 -303Q1473 -296 1476 -288Q1478 -280 1474 -263Q1471 -246 1472 -128L1473 -11L1490 -12Q1507 -13 1515 -15Q1529 -18 1518 -22Q1514 -24 1505 -24Q1490 -24 1490 -28Q1490 -31 1512 -53L1534 -74L1540 -132Q1545 -190 1549 -244Q1557 -338 1563 -348ZM1356 -383Q1404 -399 1448 -406Q1491 -412 1498 -414Q1504 -416 1549 -416Q1630 -417 1721 -402Q1760 -395 1776 -396Q1791 -396 1800 -389Q1806 -382 1822 -373Q1839 -364 1843 -364Q1847 -364 1856 -353Q1866 -342 1863 -326Q1858 -292 1836 -281Q1815 -270 1792 -289Q1768 -308 1712 -281Q1650 -250 1678 -277Q1682 -283 1690 -288Q1734 -326 1732 -334Q1731 -343 1700 -350Q1670 -356 1592 -365Q1526 -371 1443 -358Q1360 -346 1323 -323Q1302 -311 1296 -296Q1289 -282 1287 -244Q1285 -207 1280 -202Q1275 -197 1270 -188Q1265 -180 1253 -174Q1246 -170 1244 -170Q1241 -170 1236 -177Q1231 -186 1223 -204Q1215 -221 1217 -246Q1219 -270 1229 -284Q1237 -296 1237 -298Q1237 -301 1256 -324Q1274 -348 1274 -351Q1274 -354 1280 -360Q1285 -367 1290 -371Q1296 -375 1297 -372Q1299 -367 1308 -368Q1317 -370 1356 -383ZM1502 -800Q1517 -820 1517 -808Q1517 -805 1523 -804Q1529 -803 1536 -804Q1542 -805 1545 -809Q1549 -813 1550 -808Q1550 -802 1549 -799Q1549 -797 1550 -797Q1552 -797 1554 -798Q1559 -801 1567 -797Q1575 -793 1577 -785Q1582 -776 1590 -776Q1599 -776 1606 -772Q1607 -769 1600 -768Q1593 -768 1591 -765Q1589 -762 1589 -751Q1589 -735 1596 -726Q1602 -717 1596 -702Q1586 -679 1591 -674Q1596 -669 1630 -665Q1670 -661 1678 -652Q1683 -646 1683 -640Q1683 -633 1677 -615Q1669 -596 1633 -612Q1622 -616 1609 -618Q1596 -621 1586 -620Q1577 -618 1577 -613Q1577 -607 1572 -594Q1566 -582 1562 -562L1558 -544H1573Q1587 -544 1604 -538Q1617 -532 1620 -529Q1622 -526 1622 -513Q1622 -501 1616 -485Q1610 -469 1606 -467Q1603 -467 1558 -466Q1487 -464 1465 -446Q1458 -438 1440 -443Q1423 -448 1412 -461Q1404 -472 1402 -478Q1401 -483 1406 -493Q1412 -506 1458 -525Q1469 -530 1473 -539Q1477 -548 1480 -585L1482 -613L1467 -610Q1451 -607 1433 -597Q1399 -581 1383 -597Q1352 -627 1431 -647Q1433 -648 1434 -648Q1472 -656 1479 -659Q1491 -662 1480 -732Q1477 -755 1474 -761Q1472 -767 1465 -768L1460 -771Q1461 -771 1468 -773Q1474 -774 1477 -776Q1480 -778 1479 -780Q1477 -784 1484 -786Q1491 -788 1502 -800Z';
@@ -5205,7 +5223,8 @@ function viewSettings() {
       '<div class="field"><span>做题样式</span><div class="seg" style="width:100%">' +
         [['single', '逐题作答'], ['list', '整章展开']].map(([k, t]) => '<button class="' + (flowOpt('practiceStyle') === k ? 'on' : '') + '" data-action="set-pstyle" data-v="' + k + '">' + t + '</button>').join('') + '</div>' +
         '<div class="tiny muted" style="margin:6px 0 10px;line-height:1.6">「整章展开」和背题一样把整章按顺序排开，直接点选作答，答完当场出结果。</div></div>' +
-      sw('showTools', '底部快捷工具（收藏 / 移出范围 / 笔记 / 纠错 / 熟悉）') +
+      sw('showTools', '快捷工具（收藏 / 移出范围 / 笔记 / 纠错 / 熟悉）') +
+      shortcutPosField() +
       sw('showTags', '章节与知识点标签') +
       '<label class="switch-row"><span>考试模式显示答题卡</span><input type="checkbox" id="set-sheet" ' + (s.showSheet ? 'checked' : '') + '></label>' +
       '</div></div>';
@@ -6641,17 +6660,10 @@ function viewHome() {
     const sorted = Store.index.slice().sort((a, b) => (b.lastUsedAt || 0) - (a.lastUsedAt || 0));
     const cur = sorted.find(m => m.id === currentBankId) || sorted[0];
     if (!resume) resume = resumeBtn('use-bank', 'play', '从当前题库开始', esc(cur.name), '选择章节开始练习', '开始', 'data-id="' + cur.id + '"');
-    const goal = Math.max(1, (state.plan && state.plan.dailyQ) || 30);
-    const p = Math.min(100, pct(t.q, goal));
     const due = reviewBuckets().total, wrong = allWrong().length;
     const q = (ic, label, to, n) => '<button data-action="nav" data-to="' + to + '"><span class="q-ic">' + icon(ic, 21) + (n ? '<em>' + (n > 99 ? '99+' : n) + '</em>' : '') + '</span><span class="q-t">' + label + '</span></button>';
     html += (typeof backupReminderHtml === 'function' ? backupReminderHtml() : '') + '<div class="home-grid"><div>' +
-      '<section class="today"><div class="today-top"><div><div class="today-kicker">今日功课</div>' +
-      '<div class="today-title">' + (t.q ? '已练习 ' + t.q + ' 题' : '从第一题开始') + '</div>' +
-      '<div class="today-goal">' + (t.q >= goal ? '今日目标已完成' : '目标 ' + goal + ' 题，还差 ' + (goal - t.q) + ' 题') + '</div></div>' +
-      '<div class="score-ring" style="--p:' + p + '"><b>' + p + '%</b></div></div>' +
-      '<div class="today-nums"><div><b>' + (g.firstN ? g.firstAccuracy + '%' : '—') + '</b><span>首答正确率</span></div><div><b>' + due + '</b><span>待复习</span></div><div><b>' + streakDays() + '</b><span>连续天数</span></div></div>' +
-      resume + '</section>' +
+      '<div class="home-resume">' + resume + '</div>' +
       '<div class="quick">' + q('flag', '错题本', 'wrong', wrong) + q('calendar', '今日复习', 'review', due) + q('grid', '章节练习', 'library') + q('chart', '学习统计', 'mastery') + '</div>' +
       '</div><div>' +
       '<div class="section"><div class="section-head"><h3>我的题库</h3><a class="more" data-action="nav" data-to="banks">管理 ›</a></div><div class="stack bank-list">';
@@ -6947,11 +6959,11 @@ document.addEventListener('click', function (e) {
 
 function updateItems() {
   return [
-    '平板做题时可以用触控笔勾画：点右上角笔图标，换题自动清除',
-    '修复部分平板上题目从标题栏上方露出来的问题',
-    '修复安全问题：导入的题库不能再夹带脚本运行',
-    '修复答对自动下一题时，章节目录和题号面板乱跳',
-    '更新公告每个版本只自动弹一次；第一次使用只显示引导'
+    '题号面板：答对、答错、自评改用格子底色区分',
+    '首页去掉「今日功课」，「继续学习」保留',
+    '「快捷按钮位置」设置找回来了（设置 → 做题页显示）',
+    '修复电脑上快捷按钮被章节目录挡住、跑到顶部的问题',
+    '平板做题时，内容不满一屏不再被手指拖动'
   ];
 }
 
@@ -7384,8 +7396,8 @@ function renderPractice() {
       : '<button class="btn primary sm" data-action="next-q">下一题</button>') +
     '</div></div>';
 
-  const sideCls = posNow.indexOf('left') >= 0 ? 'tools-left' : 'tools-right';
-  return '<div class="practice-layout ' + (posNow === 'dock' ? 'dock-mode' : sideCls) + '">' +
+  const sideCls = posNow === 'left' || posNow === 'bl' ? 'tools-left' : 'tools-right';
+  return '<div class="practice-layout ' + (posNow === 'dock' ? 'dock-mode' : sideCls + (flowOpt('showTools') ? ' float-tools' : '')) + '">' +
     '<div class="practice-main" id="practice-main">' + main + '</div>' +
     '<aside class="practice-side' + (panelOpen ? ' open' : '') + '" id="practice-side">' + numPanelHtml(s) + '</aside>' +
     (posNow === 'dock' || !flowOpt('showTools') ? '' : sideToolsHtml(cur)) + '</div>';
@@ -7841,17 +7853,13 @@ function renderChapterSession(sid) {
 }
 
 /* ---------- 设置项（快捷按钮位置） ---------- */
-const __settingsBase = viewSettings;
-viewSettings = function () {
-  const s = state.settings;
+function shortcutPosField() {
   const pos = toolPos();
-  const seg = '<div class="field"><span>快捷按钮位置</span><div class="seg wrap" style="width:100%">' +
+  return '<div class="field"><span>快捷按钮位置</span><div class="seg wrap" style="width:100%">' +
     [['dock', '底部工具栏'], ['right', '右侧悬浮'], ['br', '底部右侧'], ['left', '左侧悬浮'], ['bl', '底部左侧']].map(([v, label]) =>
       '<button class="' + (pos === v ? 'on' : '') + '" data-action="set-shortcut" data-v="' + v + '">' + label + '</button>').join('') +
-    '</div><div class="tiny muted" style="margin-top:6px">仅在练习界面显示，立即生效并保存。</div></div>';
-  const html = __settingsBase();
-  return html.replace('<div class="card-title">答题偏好</div>', '<div class="card-title">答题偏好</div>' + seg);
-};
+    '</div><div class="tiny muted" style="margin:6px 0 10px">用于逐题作答界面，立即生效。</div></div>';
+}
 
 /* ---------- 章节页挂历史 ---------- */
 const __chapterBase = viewChapter;
@@ -8893,6 +8901,7 @@ document.addEventListener('click', function (e) {
     // 优先放进主视觉右上角；其次放入顶栏右侧；两者都没有时才使用悬浮按钮
     const hero = document.querySelector('.brand-hero');
     ensureArt(hero);
+    if (!themeOn()) { b.remove(); applySkin(); return; }
     const header = document.querySelector('.app-header');
     b.className = 'whale-fab';
     if (hero) { b.classList.add('in-hero'); hero.appendChild(b); }
@@ -8972,9 +8981,7 @@ document.addEventListener('click', function (e) {
       '<input type="checkbox" id="set-whale-fx" ' + (fxOn() ? 'checked' : '') + '></label>' +
       '<div class="chip-row" style="margin-top:10px"><span class="chip">🐳 深海蓝</span><span class="chip teal">角色立绘</span><span class="chip">离线可用</span></div>' +
       '</div>';
-    const marker = '<div class="card"><div class="card-title">主题</div>';
-    if (html.indexOf(marker) >= 0) return html.replace(marker, card + marker);
-    return html.replace('<div class="card">', card + '<div class="card">');
+    return html + '<div class="section">' + card + '</div>';
   };
 
   /* ---------- 「我的」页快捷入口 ---------- */
@@ -8982,6 +8989,7 @@ document.addEventListener('click', function (e) {
   viewMe = function () {
     let html = baseViewMe.apply(this, arguments);
     const on = themeOn();
+    if (!on) return html;
     const row = '<button class="row" data-action="whale-toggle"><span class="thumb blue">' + WHALE_SVG.replace('<svg ', '<svg width="22" height="22" ') + '</span>' +
       '<span class="grow"><b>大肥鱼主题</b><span class="sub">' + (on ? '已开启 · 点击关闭' : '未开启 · 点击开启') + '</span></span>' +
       '<span class="chev">' + (typeof icon === 'function' ? icon('arrow', 16) : '›') + '</span></button>';
@@ -10475,6 +10483,28 @@ document.addEventListener('input', function (e) {
     if (box) box.innerHTML = lecSearchHtml(lecSearch);
   }
 });
+;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
+</script>
+<script data-xh>/* ===== 3.8.4：平板做题界面不被拖动 ===== */
+(function () {
+  let sx = 0, sy = 0;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length === 1) { sx = t.clientX; sy = t.clientY; } }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    const name = typeof state !== 'undefined' && state.route && state.route.name;
+    if (!e.cancelable || e.defaultPrevented || e.touches.length !== 1 || (name !== 'practice' && name !== 'exam')) return;
+    if (window.innerWidth < 600 || (window.visualViewport && window.visualViewport.scale > 1.01)) return;
+    const vertical = Math.abs(e.touches[0].clientY - sy) >= Math.abs(e.touches[0].clientX - sx);
+    /* 手指落在能滚动的区域（目录、题号、弹窗、输入框）就照常滚 */
+    for (let el = e.target; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+      const css = getComputedStyle(el);
+      if (vertical ? /(auto|scroll)/.test(css.overflowY) && el.scrollHeight > el.clientHeight + 1
+                   : /(auto|scroll)/.test(css.overflowX) && el.scrollWidth > el.clientWidth + 1) return;
+    }
+    if (vertical && document.documentElement.scrollHeight > window.innerHeight + 1) return;
+    e.preventDefault();
+  }, { passive: false });
+})();
 ;(window.XH_CODE = window.XH_CODE || []).push(document.currentScript.textContent);
 </script>
 <script data-xh>/* ===== 3.8.3：题号面板重绘后保持滚动位置 ===== */
